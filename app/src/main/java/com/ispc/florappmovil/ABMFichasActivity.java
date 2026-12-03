@@ -31,6 +31,7 @@ public class ABMFichasActivity extends AppCompatActivity {
     private LinearLayout contenedorImagenesDinamicas;
     private String modo = "CREAR";
     private int especieId = -1;
+    private int categoriaIdActual = -1;
     private final List<String> listaCategorias = new ArrayList<>();
     private final List<Integer> listaCategoriasId = new ArrayList<>();
     private final List<String> listaUrlsImagenes = new ArrayList<>();
@@ -76,6 +77,7 @@ public class ABMFichasActivity extends AppCompatActivity {
             etNombreComun.setText(getIntent().getStringExtra("NOMBRE_COMUN"));
             etNombreCientifico.setText(getIntent().getStringExtra("NOMBRE_CIENTIFICO"));
             etDescripcion.setText(getIntent().getStringExtra("DESCRIPCION"));
+            categoriaIdActual = getIntent().getIntExtra("CATEGORIA_ID", -1);
         } else {
             tvGestionFichas.setText("Agregar ficha");
             btnGuardar.setText("Guardar");
@@ -189,6 +191,10 @@ public class ABMFichasActivity extends AppCompatActivity {
                         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, listaCategorias);
                         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
                         spinnerCategorias.setAdapter(adapter);
+                        int pos = listaCategoriasId.indexOf(categoriaIdActual);
+                        if (pos >= 0) {
+                            spinnerCategorias.setSelection(pos);
+                        }
                     });
                 }
                 conn.disconnect();
