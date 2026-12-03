@@ -52,7 +52,6 @@ public class GaleriaActivity extends AppCompatActivity {
             }
         });
         obtenerCategoriasBackend();
-        obtenerEspeciesBackend();
 
         NavbarManager.setupNavbar(this, "fichas");
 
@@ -197,7 +196,6 @@ public class GaleriaActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        obtenerCategoriasBackend();
         recargarDatos();
     }
     private void manejarRespuestaEspecies(int codigo, String json) {

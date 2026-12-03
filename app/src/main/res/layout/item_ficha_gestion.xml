@@ -37,7 +37,7 @@
     <TextView
         android:id="@+id/tvNombreComun"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_height="wrap_conten
         android:textStyle="bold"
         android:textColor="@color/verde1"
         android:textSize="20sp"
