@@ -101,6 +101,7 @@ public class GestionFichasAdminActivity extends AppCompatActivity {
                 String nombreComun = especie.optString("nombre_comun", "Sin nombre");
                 String nombreCientifico = especie.optString("nombre_cientifico", "");
                 String descripcion = especie.optString("descripcion", "");
+                int categoriaId = especie.optInt("categoria", -1);
 
                 JSONObject categoriaDetalle = especie.optJSONObject("categoria_detalle");
                 String nombreCategoria = categoriaDetalle != null ? categoriaDetalle.optString("categoria", "") : "";
@@ -134,6 +135,7 @@ public class GestionFichasAdminActivity extends AppCompatActivity {
                     intent.putExtra("NOMBRE_COMUN", nombreComun);
                     intent.putExtra("NOMBRE_CIENTIFICO", nombreCientifico);
                     intent.putExtra("DESCRIPCION", descripcion);
+                    intent.putExtra("CATEGORIA_ID", categoriaId);
                     startActivity(intent);
                 });
                 btnBorrar.setOnClickListener(v -> eliminarEspecieBackend(especieId));
