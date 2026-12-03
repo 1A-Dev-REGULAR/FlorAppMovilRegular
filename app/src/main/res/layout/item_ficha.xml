@@ -32,7 +32,7 @@
         android:paddingTop="6dp"
         android:paddingBottom="6dp"
         android:textColor="@color/texto_principal"
-        android:background="#BFBFBF"
+        android:background="@color/verde_pastel"
         android:textSize="12sp"
         android:textStyle="bold"
         />

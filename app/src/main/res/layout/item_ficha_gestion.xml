@@ -28,8 +28,8 @@
         android:paddingEnd="12dp"
         android:paddingTop="6dp"
         android:paddingBottom="6dp"
-        android:textColor="@android:color/white"
-        android:background="#BFBFBF"
+        android:textColor="@android:color/black"
+        android:background="@color/verde_pastel"
         android:textSize="12sp"
         android:textStyle="bold"/>
 
