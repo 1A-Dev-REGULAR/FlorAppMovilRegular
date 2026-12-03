@@ -9,11 +9,6 @@ import retrofit2.converter.gson.GsonConverterFactory;
 
 public class RetrofitClient {
 
-    //private static final String BASE_URL = "http://192.168.1.107:8000/";
-
-   // private static final String BASE_URL = "http://192.168.120.54:8000/";
-
-
     // La IP se configura en local.properties (florapp.ip=...), no acá.
     private static final String BASE_URL = BuildConfig.BASE_URL;
 
@@ -21,11 +16,17 @@ public class RetrofitClient {
 
     public static Retrofit getClient() {
         if (retrofit == null) {
-            HttpLoggingInterceptor logging = new HttpLoggingInterceptor();
-            logging.setLevel(HttpLoggingInterceptor.Level.BODY);
-            OkHttpClient client = new OkHttpClient.Builder()
-                    .addInterceptor(logging)
-                    .build();
+            OkHttpClient.Builder builder = new OkHttpClient.Builder();
+
+            if (BuildConfig.DEBUG) {
+                HttpLoggingInterceptor logging = new HttpLoggingInterceptor();
+                logging.setLevel(HttpLoggingInterceptor.Level.BODY);
+                logging.redactHeader("Authorization");
+                builder.addInterceptor(logging);
+            }
+
+            OkHttpClient client = builder.build();
+
             retrofit = new Retrofit.Builder()
                     .baseUrl(BASE_URL)
                     .client(client)
