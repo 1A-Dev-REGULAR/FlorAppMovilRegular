@@ -71,6 +71,11 @@ public class GestionFichasAdminActivity extends AppCompatActivity {
                 conn.setRequestProperty("Accept", "application/json");
 
                 int responseCode = conn.getResponseCode();
+                if (responseCode == 401) {
+                    conn.disconnect();
+                    runOnUiThread(() -> SessionManager.manejarSesionVencida(this));
+                    return;
+                }
                 if (responseCode == 200) {
                     BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
                     StringBuilder sb = new StringBuilder();
@@ -157,6 +162,11 @@ public class GestionFichasAdminActivity extends AppCompatActivity {
                 conn.setRequestProperty("Authorization", "Bearer " + token);
 
                 int responseCode = conn.getResponseCode();
+                if (responseCode == 401) {
+                    conn.disconnect();
+                    runOnUiThread(() -> SessionManager.manejarSesionVencida(this));
+                    return;
+                }
                 runOnUiThread(() -> {
                     if (responseCode == 200 || responseCode == 204) {
                         Toast.makeText(this, "Ficha eliminada por el administrador", Toast.LENGTH_SHORT).show();
