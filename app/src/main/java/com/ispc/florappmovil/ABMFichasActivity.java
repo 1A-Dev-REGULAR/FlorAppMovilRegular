@@ -151,6 +151,11 @@ public class ABMFichasActivity extends AppCompatActivity {
                 }
 
                 int code = conn.getResponseCode();
+                if (code == 401) {
+                    conn.disconnect();
+                    runOnUiThread(() -> SessionManager.manejarSesionVencida(this));
+                    return;
+                }
                 runOnUiThread(() -> {
                     if (code == 200 || code == 201) {
                         Toast.makeText(this, "¡Ficha guardada!", Toast.LENGTH_SHORT).show();

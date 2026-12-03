@@ -2,6 +2,9 @@ package com.ispc.florappmovil;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.app.Activity;
+import android.content.Intent;
+import android.widget.Toast;
 
 import androidx.security.crypto.EncryptedSharedPreferences;
 import androidx.security.crypto.MasterKey;
@@ -84,5 +87,14 @@ public class SessionManager {
                 .remove(CLAVE_USUARIO_ID)
                 .remove(CLAVE_ROL)
                 .commit();
+    }
+
+    public static void manejarSesionVencida(Activity activity) {
+        new  SessionManager(activity).cerrarSesion();
+        Toast.makeText(activity, "Tu sesión venció, volvé a iniciar sesión", Toast.LENGTH_LONG).show();
+        Intent intent = new Intent(activity, LoginActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        activity.startActivity(intent);
+        activity.finish();
     }
 }

@@ -149,6 +149,11 @@ public class ABMUsuariosActivity extends AppCompatActivity {
                 }
 
                 int code = conn.getResponseCode();
+                if (code == 401) {
+                    conn.disconnect();
+                    runOnUiThread(() -> SessionManager.manejarSesionVencida(this));
+                    return;
+                }
                 runOnUiThread(() -> {
                     if (code == 200 || code == 201) {
                         Toast.makeText(this, "¡Usuario guardado correctamente!", Toast.LENGTH_SHORT).show();
@@ -177,7 +182,13 @@ public class ABMUsuariosActivity extends AppCompatActivity {
                     conn.setRequestProperty("Authorization", "Bearer " + token);
                 }
 
-                if (conn.getResponseCode() == 200) {
+                int codigoRoles = conn.getResponseCode();
+                if (codigoRoles == 401) {
+                    conn.disconnect();
+                    runOnUiThread(() -> SessionManager.manejarSesionVencida(this));
+                    return;
+                }
+                if (codigoRoles == 200) {
                     BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
                     StringBuilder sb = new StringBuilder();
                     String linea;
