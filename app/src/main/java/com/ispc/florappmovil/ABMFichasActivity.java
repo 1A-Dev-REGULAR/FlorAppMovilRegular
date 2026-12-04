@@ -78,6 +78,13 @@ public class ABMFichasActivity extends AppCompatActivity {
             etNombreCientifico.setText(getIntent().getStringExtra("NOMBRE_CIENTIFICO"));
             etDescripcion.setText(getIntent().getStringExtra("DESCRIPCION"));
             categoriaIdActual = getIntent().getIntExtra("CATEGORIA_ID", -1);
+            ArrayList<String> imagenesActuales = getIntent().getStringArrayListExtra("IMAGENES");
+            if (imagenesActuales != null) {
+                for (String url : imagenesActuales) {
+                    listaUrlsImagenes.add(url);
+                    agregarVistaImagenDinamica(url);
+                }
+            }
         } else {
             tvGestionFichas.setText("Agregar ficha");
             btnGuardar.setText("Guardar");

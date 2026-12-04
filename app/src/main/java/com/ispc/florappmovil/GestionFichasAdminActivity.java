@@ -16,6 +16,7 @@ import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.util.ArrayList;
 
 public class GestionFichasAdminActivity extends AppCompatActivity {
 
@@ -119,6 +120,17 @@ public class GestionFichasAdminActivity extends AppCompatActivity {
                         urlImagen = primeraImg.optString("url", "");
                     }
                 }
+
+                ArrayList<String> urlsImagenes = new ArrayList<>();
+                if (imagenes != null) {
+                    for (int j = 0; j < imagenes.length(); j++) {
+                        JSONObject img = imagenes.optJSONObject(j);
+                        if (img != null && !img.optString("url", "").isEmpty()) {
+                            urlsImagenes.add(img.optString("url"));
+                        }
+                    }
+                }
+
                 View vistaItem = getLayoutInflater().inflate(R.layout.item_ficha_gestion, contenedorEspecies, false);
 
                 ImageView imgPlanta = vistaItem.findViewById(R.id.imgPlanta);
@@ -141,6 +153,7 @@ public class GestionFichasAdminActivity extends AppCompatActivity {
                     intent.putExtra("NOMBRE_CIENTIFICO", nombreCientifico);
                     intent.putExtra("DESCRIPCION", descripcion);
                     intent.putExtra("CATEGORIA_ID", categoriaId);
+                    intent.putStringArrayListExtra("IMAGENES", urlsImagenes);
                     startActivity(intent);
                 });
                 btnBorrar.setOnClickListener(v -> eliminarEspecieBackend(especieId));
