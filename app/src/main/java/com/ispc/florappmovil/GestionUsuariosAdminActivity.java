@@ -117,8 +117,13 @@ public class GestionUsuariosAdminActivity extends AppCompatActivity {
                 String nombre = usuario.optString("nombre", "");
                 String apellido = usuario.optString("apellido", "");
                 String email = usuario.optString("email", "");
+                int rolId = usuario.optInt("rol", -1);
 
-                // Si el backend te devuelve el rol como objeto o texto:
+                // Respaldo por si el backend serializara "rol" como objeto JSON {"id": ...}
+                if (rolId == -1 && usuario.optJSONObject("rol") != null) {
+                    rolId = usuario.optJSONObject("rol").optInt("id", -1);
+                }
+
                 String rolNombre = usuario.optString("rol_nombre", "Usuario");
 
                 View vistaItem = getLayoutInflater().inflate(R.layout.item_usuario_gestion, contenedorUsuarios, false);
@@ -133,6 +138,7 @@ public class GestionUsuariosAdminActivity extends AppCompatActivity {
                 tvNombreUsuario.setText(nombre + " " + apellido);
                 tvEmailUsuario.setText(email);
 
+                final int rolIdFinal = rolId;
                 btnActualizar.setOnClickListener(v -> {
                     Intent intent = new Intent(GestionUsuariosAdminActivity.this, ABMUsuariosActivity.class);
                     intent.putExtra("MODO", "ACTUALIZAR");
@@ -140,6 +146,7 @@ public class GestionUsuariosAdminActivity extends AppCompatActivity {
                     intent.putExtra("NOMBRE", nombre);
                     intent.putExtra("APELLIDO", apellido);
                     intent.putExtra("EMAIL", email);
+                    intent.putExtra("ROL_ID", rolIdFinal);
                     startActivity(intent);
                 });
 
