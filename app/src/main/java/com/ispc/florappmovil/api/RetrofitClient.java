@@ -20,7 +20,7 @@ public class RetrofitClient {
 
             if (BuildConfig.DEBUG) {
                 HttpLoggingInterceptor logging = new HttpLoggingInterceptor();
-                logging.setLevel(HttpLoggingInterceptor.Level.BODY);
+                logging.setLevel(HttpLoggingInterceptor.Level.HEADERS);
                 logging.redactHeader("Authorization");
                 builder.addInterceptor(logging);
             }
