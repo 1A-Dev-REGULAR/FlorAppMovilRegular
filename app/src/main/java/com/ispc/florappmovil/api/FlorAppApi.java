@@ -9,6 +9,10 @@ import com.ispc.florappmovil.models.TokenResponse;
 import com.google.gson.JsonObject;
 import okhttp3.ResponseBody;
 
+import okhttp3.MultipartBody;
+import retrofit2.http.Multipart;
+import retrofit2.http.Part;
+
 import com.ispc.florappmovil.models.Usuario;
 
 import java.util.List;
@@ -63,5 +67,12 @@ public interface FlorAppApi {
     Call<Void> enviarContacto(@Body ContactoRequest contacto);
 
 
+
+    // Sube una foto elegida de la galería (multipart/form-data, campo "imagen").
+    // El servidor responde 201 con {"url": "https://..."}.
+    @Multipart
+    @POST("api/flora/imagenes/subir/")
+    Call<JsonObject> subirImagen(@Header("Authorization") String token,
+                                 @Part MultipartBody.Part imagen);
 
 }
