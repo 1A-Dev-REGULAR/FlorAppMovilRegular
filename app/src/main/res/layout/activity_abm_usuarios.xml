@@ -129,7 +129,7 @@
             android:layout_width="match_parent"
             android:layout_height="48dp"
             android:background="@drawable/spinner_background"
-            android:popupBackground="@color/gris"
+            android:popupBackground="@drawable/spinner_popup_bg"
             android:layout_marginBottom="24dp"/>
 
         <!-- Botones Guardar / Actualizar y Cancelar -->
