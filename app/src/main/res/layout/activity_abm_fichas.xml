@@ -121,51 +121,35 @@
             android:textStyle="bold"
             android:text="Imágenes:" />
 
-        <TextView
-            android:id="@+id/tvImagenesExp"
-            style="@style/TextoPrincipal"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="5dp"
-            android:textSize="12sp"
-            android:text="@string/explicacion_imagenes" />
-
+        <!-- Fila: texto de ayuda a la izquierda y botón de galería a la derecha (A13) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minHeight="56dp"
-            android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingBottom="4dp"
+            android:gravity="center_vertical"
             android:layout_marginBottom="10dp">
 
-            <!-- Input Imagenes -->
-            <EditText
-                android:id="@+id/etImagenes"
-                style="@style/TextoInput"
+            <TextView
+                android:id="@+id/tvImagenesExp"
+                style="@style/TextoPrincipal"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="48dp"
-                android:layout_marginRight="8dp"
-                android:background="@drawable/input_fondo"
-                android:hint="https://ejemplo.com/foto.jpg"
-                android:inputType="textUri"
-                android:paddingStart="16dp"
-                android:paddingEnd="16dp"
-                android:textColor="@color/texto_principal"
-                android:textColorHint="@color/gris" />
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:textSize="12sp"
+                android:text="@string/explicacion_imagenes" />
 
-            <!-- Boton de confirmación (Check) -->
             <Button
-                android:id="@+id/btnConfirmacion"
+                android:id="@+id/btnGaleria"
+                style="@style/BotonEstilo"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:backgroundTint="@color/verde2"
-                style="@style/BotonEstilo"
-                app:icon="@drawable/check_icon"
+                android:contentDescription="Agregar una imagen desde la galería"
+                app:icon="@drawable/icono_galeria"
                 app:iconGravity="textStart"
                 app:iconPadding="0dp"
-                app:iconTint="@color/white"/>
+                app:iconTint="@color/white" />
         </LinearLayout>
 
         <!-- Contenedor dinámico donde se agregarán las tarjetitas de imágenes con su botón Eliminar -->
