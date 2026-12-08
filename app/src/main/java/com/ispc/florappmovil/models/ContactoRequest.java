@@ -11,6 +11,17 @@ public class ContactoRequest {
         this.mensaje = mensaje;
     }
 
+    public static boolean esNombreValido(String nombre) {
+        if (nombre == null) {
+            return false;
+        }
+        String limpio = nombre.trim();
+        if (limpio.length() < 2 || limpio.length() > 80) {
+            return false;
+        }
+        return limpio.matches("^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\\s]+$");
+    }
+
     public String getNombre() { return nombre; }
     public void setNombre(String nombre) { this.nombre = nombre; }
 
