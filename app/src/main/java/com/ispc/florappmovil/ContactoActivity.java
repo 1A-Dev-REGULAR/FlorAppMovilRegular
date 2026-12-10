@@ -63,6 +63,7 @@ public class ContactoActivity extends AppCompatActivity {
             esValido = false;
         }
 
+
         if (mensaje.length() < 10 || mensaje.length() > 1000) {
             etMensaje.setError("El mensaje debe tener entre 10 y 1000 caracteres");
             if (esValido) {
@@ -74,6 +75,8 @@ public class ContactoActivity extends AppCompatActivity {
         if (!esValido) {
             return;
         }
+
+
 
         btnEnviarContacto.setEnabled(false);
 
