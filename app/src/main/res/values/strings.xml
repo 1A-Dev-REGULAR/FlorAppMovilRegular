@@ -1,26 +1,43 @@
 <resources>
-    <!-- CREDENCIALES APLICATIVO -->
-    <string name="app_name">FlorAppMovil</string>
-    <string name="developer">1ADevelopers</string>
-    <string name="desarrollo">Desarrollado por:</string>
-    <string name="version">Version 1.0.0</string>
 
-    <!-- LOGIN -->
-    <string name="titulo_login">Ingrese Sesion</string>
-    <string name="lbl_usuario">Usuario</string>
-    <string name="txt_usuario">Ingrese Usuario</string>
-    <string name="lbl_password">Contraseña</string>
-    <string name="txt_password">Ingrese Contraseña</string>
-    <string name="btn_ingresar">Ingresar</string>
-    <string name="lbl_crear_cuenta">No tienes cuenta?, Registrate</string>
+        <!-- CREDENCIALES APLICATIVO -->
+        <string name="app_name">FlorAppMovil</string>
+        <string name="developer">1ADevelopers</string>
+        <string name="desarrollo">Desarrollado por:</string>
+        <string name="version">Version 1.0.0</string>
 
-    <!-- REGISTRO -->
+        <!-- LOGIN -->
+        <string name="titulo_login">Ingrese Sesion</string>
+        <string name="lbl_usuario">Usuario</string>
+        <string name="txt_usuario">Ingrese Usuario</string>
+        <string name="lbl_password">Contraseña</string>
+        <string name="txt_password">Ingrese Contraseña</string>
+        <string name="btn_ingresar">Ingresar</string>
+        <string name="lbl_crear_cuenta">No tienes cuenta?, Registrate</string>
 
-    <!-- ELECCION -->
-    <!-- MAS DATOS -->
-    <!-- SPLASH -->
-    <string name="splash_tagline">Cuidando tus plantas, un toque a la vez</string>
+        <!-- REGISTRO -->
 
-    <string name="explicacion_imagenes"><i>Agregá una imagen desde la galería de tu dispositivo</i></string>
+        <!-- ELECCION -->
+        <!-- MAS DATOS -->
+        <!-- SPLASH -->
+        <string name="splash_tagline">Cuidando tus plantas, un toque a la vez</string>
+
+        <string name="explicacion_imagenes"><i>Agregá una imagen desde la galería de tu dispositivo</i></string>
+
+        <!-- ACCESIBILIDAD (A5) -->
+        <string name="cd_nav_fichas">Ir a Fichas</string>
+        <string name="cd_nav_contacto">Ir a Contacto</string>
+        <string name="cd_nav_ingreso">Ir a Ingreso o Mi Perfil</string>
+        <string name="cd_nav_gestion">Ir a Gestión</string>
+        <string name="cd_spinner_categoria_galeria">Filtrar especies por categoría</string>
+        <string name="lbl_categoria">Categoría:</string>
+        <string name="lbl_rol">Rol:</string>
+        <string name="cd_imagen_ficha">Fotografía de especie</string>
+        <string name="cd_eliminar_imagen">Eliminar imagen</string>
+        <string name="cd_lista_fichas_plantas">Lista de fichas de plantas</string>
+        <string name="cd_agregar_imagen_galeria">Agregar una imagen desde la galería</string>
+        <string name="cd_spinner_rol_usuario">Seleccionar rol del usuario</string>
+
+
 
 </resources>

@@ -18,8 +18,7 @@
         android:layout_height="match_parent"
         android:layout_above="@id/layoutNavbar"
         android:orientation="vertical"
-        android:padding="24dp"
-        >
+        android:padding="24dp">
 
         <!-- Titulo -->
         <TextView
@@ -49,16 +48,21 @@
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="10dp"
             android:layout_marginBottom="16dp"
-            android:textSize="10sp"
-            android:textColor="@color/gris"
+            android:textSize="12sp"
+            android:textColor="@color/texto_principal"
             android:text="Catálogo de especies de la provincia de Córdoba" />
 
         <Button
-            android:id="@+id/btnAñadir"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            style="@style/BotonEstilo"
-            android:text="Añadir nueva ficha"/>
+            android:id="@+id/btnBorrar"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="48dp"
+            android:minHeight="48dp"
+            android:text="Borrar"
+            android:textAllCaps="false"
+            android:textColor="@color/texto_principal"
+            android:backgroundTint="@color/rojo_pastel"
+            style="@style/BotonEstilo" />
 
         <!-- Fichas -->
         <ScrollView
@@ -77,6 +81,5 @@
 
         </ScrollView>
     </LinearLayout>
-
 
 </RelativeLayout>

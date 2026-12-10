@@ -79,6 +79,7 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="5dp"
             android:textStyle="bold"
+            android:labelFor="@+id/spinnerCategorias"
             android:text="Categoría:" />
 
         <Spinner
@@ -87,7 +88,7 @@
             android:layout_height="48dp"
             android:background="@drawable/spinner_background"
             android:popupBackground="@drawable/spinner_popup_bg"
-            android:layout_marginBottom="5dp"/>
+            android:layout_marginBottom="5dp" />
 
         <!-- Descripción -->
         <TextView
@@ -106,6 +107,7 @@
             android:layout_height="100dp"
             android:hint="Escribí la descripción de la ficha..."
             android:textColorHint="@color/gris"
+            android:textColor="@color/texto_principal"
             android:inputType="textMultiLine"
             android:gravity="top|start"
             android:padding="16dp"
@@ -145,7 +147,7 @@
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:backgroundTint="@color/verde2"
-                android:contentDescription="Agregar una imagen desde la galería"
+                android:contentDescription="@string/cd_agregar_imagen_galeria"
                 app:icon="@drawable/icono_galeria"
                 app:iconGravity="textStart"
                 app:iconPadding="0dp"
@@ -158,7 +160,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:layout_marginBottom="16dp"/>
+            android:layout_marginBottom="16dp" />
 
         <!-- Botones Guardar / Actualizar y Cancelar -->
         <LinearLayout
@@ -177,7 +179,7 @@
                 android:textColor="@color/white"
                 android:backgroundTint="@color/verde2"
                 android:layout_marginEnd="5dp"
-                style="@style/BotonEstilo"/>
+                style="@style/BotonEstilo" />
 
             <Button
                 android:id="@+id/btnCancelar"
@@ -189,7 +191,7 @@
                 android:textColor="@color/white"
                 android:backgroundTint="@color/verde2"
                 android:layout_marginStart="5dp"
-                style="@style/BotonEstilo"/>
+                style="@style/BotonEstilo" />
         </LinearLayout>
 
     </LinearLayout>

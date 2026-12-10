@@ -11,8 +11,10 @@ if (localPropsFile.exists()) {
     localPropsFile.withInputStream { localProps.load(it) }
 }
 def florappIp = localProps.getProperty('florapp.ip', '10.0.2.2').trim()
-
 def florappBaseUrl = localProps.getProperty('florapp.baseUrl', "http://${florappIp}:8000/").trim()
+
+
+
 
 android {
     namespace 'com.ispc.florappmovil'
@@ -27,7 +29,11 @@ android {
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
+
         // Dirección base de la API: florapp.baseUrl o, si no está, http://florapp.ip:8000/
+
+        // Dirección base de la API, armada con la IP de local.properties
+
         buildConfigField "String", "BASE_URL", "\"${florappBaseUrl}\""
     }
 
@@ -38,9 +44,10 @@ android {
     buildTypes {
         release {
             // El APK de release siempre usa el servidor publicado (HTTPS)
-            buildConfigField "String", "BASE_URL", "\"https://ericheredia.pythonanywhere.com/\""
+           // buildConfigField "String", "BASE_URL", "\"https://ericheredia.pythonanywhere.com/\""
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            buildConfigField "String", "BASE_URL", "\"https://Kiarafernandez2005.pythonanywhere.com/\""
         }
     }
     compileOptions {
