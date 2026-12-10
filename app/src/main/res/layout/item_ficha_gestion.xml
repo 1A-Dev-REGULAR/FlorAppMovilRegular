@@ -16,7 +16,8 @@
         android:id="@+id/imgPlanta"
         android:layout_width="match_parent"
         android:layout_height="180dp"
-        android:scaleType="centerCrop"/>
+        android:scaleType="centerCrop"
+        android:contentDescription="@string/cd_imagen_ficha" />
 
     <!-- Categoría -->
     <TextView
@@ -31,7 +32,7 @@
         android:textColor="@android:color/black"
         android:background="@color/verde_pastel"
         android:textSize="12sp"
-        android:textStyle="bold"/>
+        android:textStyle="bold" />
 
     <!-- Nombre común -->
     <TextView
@@ -41,7 +42,7 @@
         android:textStyle="bold"
         android:textColor="@color/verde1"
         android:textSize="20sp"
-        android:padding="8dp"/>
+        android:padding="8dp" />
 
     <!-- Botones de gestión -->
     <LinearLayout
@@ -58,6 +59,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:layout_marginEnd="4dp"
+            android:minHeight="48dp"
             android:text="Actualizar" />
 
         <!-- Boton Borrar -->
@@ -69,8 +71,8 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:layout_marginEnd="4dp"
+            android:minHeight="48dp"
             android:text="Borrar" />
-
 
     </LinearLayout>
 

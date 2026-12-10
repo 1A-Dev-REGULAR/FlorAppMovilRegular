@@ -13,8 +13,7 @@
         android:layout_above="@id/navbarInclude"
         android:orientation="vertical"
         android:gravity="center"
-        android:padding="24dp"
-        >
+        android:padding="24dp">
 
         <!-- Titulo -->
         <TextView
@@ -23,7 +22,7 @@
             style="@style/TituloPrincipal"
             android:text="Fichas de plantas"
             android:textSize="20sp"
-            android:layout_marginBottom="5dp"/>
+            android:layout_marginBottom="5dp" />
 
         <!-- Filtros -->
         <Spinner
@@ -33,15 +32,15 @@
             android:background="@drawable/spinner_background"
             android:popupBackground="@drawable/spinner_popup_bg"
             android:radius="12dp"
-            android:layout_marginBottom="16dp"
-            />
+            android:contentDescription="@string/cd_spinner_categoria_galeria"
+            android:layout_marginBottom="16dp" />
 
 
         <!-- Fichas -->
         <ScrollView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:contentDescription="Lista de fichas de plantas">
+            android:contentDescription="@string/cd_lista_fichas_plantas">
 
             <!-- Contenedor de las fichas -->
             <LinearLayout
