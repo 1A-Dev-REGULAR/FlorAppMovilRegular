@@ -1,6 +1,12 @@
 package com.ispc.florappmovil.util;
 
+import java.util.regex.Pattern;
+
 public class ContactoValidador {
+
+    private static final Pattern PATRON_EMAIL = Pattern.compile(
+            "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"
+    );
 
     public static boolean esNombreValido(String nombre) {
         if (nombre == null) {
@@ -14,5 +20,16 @@ public class ContactoValidador {
         }
 
         return nombreLimpio.matches("[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+");
+    }
+
+    public static boolean esEmailValido(String email) {
+        if (email == null) {
+            return false;
+        }
+        String emailLimpio = email.trim();
+        if (emailLimpio.isEmpty()) {
+            return false;
+        }
+        return PATRON_EMAIL.matcher(emailLimpio).matches();
     }
 }
