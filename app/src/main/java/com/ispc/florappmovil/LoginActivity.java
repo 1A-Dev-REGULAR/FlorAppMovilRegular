@@ -125,6 +125,7 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     // Método para enviar los datos a Django usando Retrofit
+
     private void realizarLogin(String email, String pass) {
         FlorAppApi api = RetrofitClient.getClient().create(FlorAppApi.class);
         LoginRequest request = new LoginRequest(email, pass);
@@ -150,6 +151,12 @@ public class LoginActivity extends AppCompatActivity {
                     startActivity(intent);
                     finish();
 
+                } else if (response.code() == 429) {
+                    Toast.makeText(
+                            LoginActivity.this,
+                            "Demasiados intentos de inicio de sesión. Esperá un minuto e intentá de nuevo.",
+                            Toast.LENGTH_LONG
+                    ).show();
                 } else {
                     Toast.makeText(LoginActivity.this, "Correo o contraseña incorrectos", Toast.LENGTH_SHORT).show();
                 }
