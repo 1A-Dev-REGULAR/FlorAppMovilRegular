@@ -53,3 +53,27 @@ El reporte de las pruebas instrumentadas se generará en la siguiente ruta:
 Los casos de prueba manuales de caja negra, pruebas exploratorias y análisis de seguridad (validación de persistencia de token JWT) se encuentran documentados en la **Matriz de Trazabilidad**.
 
 * Puedes consultar la planilla completa con las columnas de Capa, Ambiente, Pasos y Resultados en la [Matriz de Trazabilidad QA - Sprint 2](https://docs.google.com/spreadsheets/d/149s7t0FSNicdBmSMZw66QXke1f7svicE/edit?usp=sharing&ouid=101996099339104488006&rtpof=true&sd=true).
+
+# Testing — FlorAppMovil
+
+Documentación de pruebas unitarias e instrumentadas para **FlorAppMovil** (cliente Android en Java 17 conectado a la API REST en Django).
+
+---
+
+## 1. Requisitos previos
+
+* **Android Studio** con SDK de Android configurado y un dispositivo físico (`SM-A145M` vía USB con depuración activa) o emulador (`AVD`).
+* **Un solo dispositivo o emulador activo** en `adb devices` al correr pruebas instrumentadas para evitar conflictos en el ejecutor de pruebas.
+* **Archivo `local.properties`** (no versionado) con la URL base del backend (`florapp.baseUrl` o `florapp.ip`), apuntando al servidor en ejecución (local o nube).
+* **Usuario de prueba válido** en la base de datos del entorno activo:
+    * **Email:** `admin@florapp`
+    * **Contraseña:** `12345678admin`
+
+---
+
+## 2. Pruebas unitarias locales
+
+Ejecutan la lógica local sin requerir dispositivo conectado ni servidor externo:
+
+```powershell
+./gradlew testDebugUnitTest
