@@ -17,31 +17,29 @@ import org.junit.runner.RunWith;
 
 /**
  * AUT-ESP-01: flujo crítico de login con Espresso + Screen Object.
- * Ingreso → Login → credenciales → Galería ("Mi Perfil") → Atrás → modal → Aceptar → Ingreso.
+ * Ingreso -> Login -> credenciales -> Galería ("Mi Perfil") -> Atrás -> modal -> Aceptar -> Ingreso.
  * Además revisa la accesibilidad en cada acción (contraste, tamaño de botones, etiquetas).
  *
  * Antes de ejecutar:
- *  - Celular conectado por USB
- *  - Backend Django corriendo (runserver 0.0.0.0:8000)
- *  - Usuario de prueba registrado: docente@florapp.com / UserPass123
+ *  - Dispositivo conectado o emulador listo
+ *  - Backend activo y accesible desde BASE_URL
+ *  - Usuario de prueba registrado: admin@florapp / 12345678admin
  */
 @RunWith(AndroidJUnit4.class)
 public class LoginFlujoCriticoTest {
 
-    private static final String EMAIL = "docente@florapp.com";
-    private static final String PASSWORD = "UserPass123";
+    private static final String EMAIL = "admin@florapp";
+    private static final String PASSWORD = "12345678admin";
 
     private ActivityScenario<IngresoActivity> escenario;
 
     @BeforeClass
     public static void activarChequeosDeAccesibilidad() {
-        // ⬇ LA LÍNEA DE ACCESIBILIDAD: revisa contraste, tamaño de botones y etiquetas en toda la pantalla
         AccessibilityChecks.enable().setRunChecksFromRootView(true);
     }
 
     @Before
     public void abrirApp() {
-        // Arranca siempre sin sesión guardada y abre la pantalla de Ingreso
         new SessionManager(ApplicationProvider.getApplicationContext()).cerrarSesion();
         escenario = ActivityScenario.launch(IngresoActivity.class);
     }
@@ -65,14 +63,3 @@ public class LoginFlujoCriticoTest {
                 .verificarVisible();
     }
 }
-
-
-
-
-
-
-
-
-
-
-

@@ -31,10 +31,12 @@ import static org.junit.Assert.assertTrue;
  */
 public class LoginTest {
 
-    private static final String APPIUM_URL = "http://127.0.0.1:4723";
+    private static final String APPIUM_URL = "http://192.168.1.107";
     private static final String PAQUETE = "com.ispc.florappmovil";
     private static final String EMAIL = "docente@florapp.com";
     private static final String PASSWORD = "UserPass123";
+
+
 
     private AndroidDriver driver;
     private WebDriverWait espera;
