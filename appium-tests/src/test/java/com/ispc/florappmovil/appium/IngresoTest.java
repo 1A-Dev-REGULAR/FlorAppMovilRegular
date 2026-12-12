@@ -21,7 +21,7 @@ public class IngresoTest {
     // 1. Agregamos /wd/hub para que Appium Server GUI 1.22.3 no tire error 404
     private static final String APPIUM_URL = "http://127.0.0.1:4723/wd/hub";
     // Corregimos el paquete para que apunte a la app real sin el ".appium"
-    private static final String PAQUETE = "com.ispc.florappmovil";
+    private static final String PAQUETE = "com.ispc.florappmovil.regular";
 
     private AndroidDriver driver;
     private WebDriverWait espera;
@@ -32,7 +32,7 @@ public class IngresoTest {
         options.setPlatformName("Android");
         options.setAutomationName("UiAutomator2");
         options.setAppPackage(PAQUETE);
-        options.setAppActivity(PAQUETE + ".SplashActivity");
+        options.setAppActivity("com.ispc.florappmovil.SplashActivity");
 
         // 🔑 Esta línea evita que Appium pida la APK para reinstalar
         options.setNoReset(true);

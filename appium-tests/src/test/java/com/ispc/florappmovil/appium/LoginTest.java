@@ -32,7 +32,7 @@ import static org.junit.Assert.assertTrue;
 public class LoginTest {
 
     private static final String APPIUM_URL = "http://192.168.1.107";
-    private static final String PAQUETE = "com.ispc.florappmovil";
+    private static final String PAQUETE = "com.ispc.florappmovil.regular";
     private static final String EMAIL = "docente@florapp.com";
     private static final String PASSWORD = "UserPass123";
 
@@ -45,7 +45,7 @@ public class LoginTest {
     public void abrirApp() throws MalformedURLException {
         UiAutomator2Options opciones = new UiAutomator2Options()
                 .setAppPackage(PAQUETE)
-                .setAppActivity(".SplashActivity")
+                .setAppActivity("com.ispc.florappmovil.SplashActivity")
                 .setNoReset(false) // borra los datos de la app: arranca sin sesión guardada
                 .setNewCommandTimeout(Duration.ofSeconds(120))
                 .setUiautomator2ServerInstallTimeout(Duration.ofSeconds(120))

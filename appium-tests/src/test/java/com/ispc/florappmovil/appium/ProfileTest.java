@@ -20,7 +20,7 @@ import static org.junit.Assert.assertTrue;
 public class ProfileTest {
 
     private static final String APPIUM_URL = "http://127.0.0.1:4723/wd/hub";
-    private static final String PAQUETE = "com.ispc.florappmovil";
+    private static final String PAQUETE = "com.ispc.florappmovil.regular";
 
     private AndroidDriver driver;
     private WebDriverWait espera;
@@ -31,7 +31,7 @@ public class ProfileTest {
         options.setPlatformName("Android");
         options.setAutomationName("UiAutomator2");
         options.setAppPackage(PAQUETE);
-        options.setAppActivity(PAQUETE + ".SplashActivity");
+        options.setAppActivity("com.ispc.florappmovil.SplashActivity");
         // Importante: noReset = false (por defecto) para iniciar el ciclo limpio
         options.setNoReset(true);
         driver = new AndroidDriver(new URL(APPIUM_URL), options);
