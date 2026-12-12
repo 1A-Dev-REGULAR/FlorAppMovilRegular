@@ -128,7 +128,8 @@
         <Spinner
             android:id="@+id/spinnerRoles"
             android:layout_width="match_parent"
-            android:layout_height="48dp"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
             android:background="@drawable/spinner_background"
             android:popupBackground="@drawable/spinner_popup_bg"
             android:contentDescription="@string/cd_spinner_rol_usuario"
