@@ -13,13 +13,33 @@
     android:elevation="2dp">
 
 
-    <!-- Imagen -->
-    <com.google.android.material.imageview.ShapeableImageView
-        android:id="@+id/imgPlanta"
+    <!-- Frente: carrusel de fotos (A15). Si hay 2 fotos o más, aparecen los puntitos abajo -->
+    <FrameLayout
+        android:id="@+id/contenedorFotos"
         android:layout_width="match_parent"
-        android:layout_height="180dp"
-        android:scaleType="centerCrop"
-        android:contentDescription="@string/cd_imagen_ficha" />
+        android:layout_height="180dp">
+
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@+id/carruselFotos"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/puntosCarrusel"
+            android:layout_width="wrap_content"
+            android:layout_height="16dp"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="6dp"
+            android:background="@android:color/transparent"
+            android:visibility="gone"
+            app:tabBackground="@drawable/punto_carrusel"
+            app:tabGravity="center"
+            app:tabIndicatorHeight="0dp"
+            app:tabMaxWidth="16dp"
+            app:tabMinWidth="16dp"
+            app:tabPaddingStart="0dp"
+            app:tabPaddingEnd="0dp" />
+    </FrameLayout>
 
 
     <!-- Categoría -->
@@ -60,14 +80,24 @@
         android:paddingBottom="8dp"/>
 
 
-    <!-- Descripción -->
-    <TextView
-        android:id="@+id/tvDescripcion"
+    <!-- Dorso (A14): descripción. Con la tarjeta de alto fijo, ocupa el espacio que queda
+         y, si el texto es largo, se desplaza dentro de la tarjeta -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollDescripcion"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textColor="@color/black"
-        android:padding="8dp"
-        android:visibility="gone"/>
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fadeScrollbars="false"
+        android:scrollbars="vertical"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvDescripcion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/black"
+            android:padding="8dp" />
+    </androidx.core.widget.NestedScrollView>
 
 
 </LinearLayout>
