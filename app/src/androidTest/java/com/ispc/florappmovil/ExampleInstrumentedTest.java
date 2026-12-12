@@ -21,6 +21,6 @@ public class ExampleInstrumentedTest {
     public void useAppContext() {
         // Context of the app under test.
         Context appContext = InstrumentationRegistry.getInstrumentation().getTargetContext();
-        assertEquals("com.ispc.florappmovil", appContext.getPackageName());
+        assertEquals("com.ispc.florappmovil.regular", appContext.getPackageName());
     }
 }
