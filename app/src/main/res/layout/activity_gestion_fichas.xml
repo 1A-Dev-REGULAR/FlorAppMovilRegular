@@ -52,16 +52,17 @@
             android:textColor="@color/texto_principal"
             android:text="Catálogo de especies de la provincia de Córdoba" />
 
+        <!-- Boton Añadir ficha -->
         <Button
-            android:id="@+id/btnBorrar"
-            android:layout_width="0dp"
-            android:layout_weight="1"
-            android:layout_height="48dp"
+            android:id="@+id/btnAñadir"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:minHeight="48dp"
-            android:text="Borrar"
+            android:text="Añadir ficha"
             android:textAllCaps="false"
             android:textColor="@color/texto_principal"
             android:backgroundTint="@color/rojo_pastel"
+            android:layout_marginBottom="12dp"
             style="@style/BotonEstilo" />
 
         <!-- Fichas -->
@@ -72,7 +73,7 @@
             android:clipToPadding="false"
             android:contentDescription="Lista de fichas de plantas">
 
-            <!-- Contenedor de las fichas -->
+            <!-- Contenedor de las fichas (único hijo del ScrollView) -->
             <LinearLayout
                 android:id="@+id/contenedorEspecies"
                 android:layout_width="match_parent"
@@ -80,6 +81,7 @@
                 android:orientation="vertical" />
 
         </ScrollView>
+
     </LinearLayout>
 
 </RelativeLayout>

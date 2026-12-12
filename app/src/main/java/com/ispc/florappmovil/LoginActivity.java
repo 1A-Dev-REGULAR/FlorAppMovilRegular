@@ -6,7 +6,6 @@ import android.os.Bundle;
 import android.text.InputType;
 import android.util.Patterns;
 import android.view.MotionEvent;
-import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -45,12 +44,8 @@ public class LoginActivity extends AppCompatActivity {
         // Ícono mostrar/ocultar contraseña
         configurarOjo(etPassword);
 
-        tvIrARegistro.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                startActivity(new Intent(LoginActivity.this, RegisterActivity.class));
-            }
-        });
+        tvIrARegistro.setOnClickListener(v ->
+                startActivity(new Intent(LoginActivity.this, RegisterActivity.class)));
 
         tvInvitado.setOnClickListener(v -> {
             new SessionManager(LoginActivity.this).cerrarSesion(); // invitado: sin sesión
@@ -59,31 +54,28 @@ public class LoginActivity extends AppCompatActivity {
             finish();
         });
 
-        btnLogin.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                // 4. Extracción y limpieza de datos
-                String email = etUsuario.getText().toString().trim();
-                String password = etPassword.getText().toString().trim();
+        btnLogin.setOnClickListener(v -> {
+            // 4. Extracción y limpieza de datos
+            String email = etUsuario.getText().toString().trim();
+            String password = etPassword.getText().toString().trim();
 
-                // 5. Validación de campos
-                if (email.isEmpty() || password.isEmpty()) {
-                    if (email.isEmpty()) {
-                        etUsuario.setError("Ingrese su correo");
-                    }
-                    if (password.isEmpty()) {
-                        etPassword.setError("Ingrese su contraseña");
-                    }
-                    Toast.makeText(LoginActivity.this, "Por favor complete todos los campos", Toast.LENGTH_SHORT).show();
-                    return;
+            // 5. Validación de campos
+            if (email.isEmpty() || password.isEmpty()) {
+                if (email.isEmpty()) {
+                    etUsuario.setError("Ingrese su correo");
                 }
-                if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-                    etUsuario.setError("Ingrese un correo electrónico válido");
-                    etUsuario.requestFocus();
-                    return;
+                if (password.isEmpty()) {
+                    etPassword.setError("Ingrese su contraseña");
                 }
-                realizarLogin(email, password);
+                Toast.makeText(LoginActivity.this, "Por favor complete todos los campos", Toast.LENGTH_SHORT).show();
+                return;
             }
+            if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+                etUsuario.setError("Ingrese un correo electrónico válido");
+                etUsuario.requestFocus();
+                return;
+            }
+            realizarLogin(email, password);
         });
     }
 
@@ -126,6 +118,8 @@ public class LoginActivity extends AppCompatActivity {
 
     // Método para enviar los datos a Django usando Retrofit
     private void realizarLogin(String email, String pass) {
+        btnLogin.setEnabled(false);
+
         FlorAppApi api = RetrofitClient.getClient().create(FlorAppApi.class);
         LoginRequest request = new LoginRequest(email, pass);
 
@@ -133,9 +127,9 @@ public class LoginActivity extends AppCompatActivity {
             @Override
             public void onResponse(Call<TokenResponse> call, Response<TokenResponse> response) {
                 if (response.isSuccessful() && response.body() != null) {
-
                     TokenResponse datos = response.body();
                     if (datos.getUser() == null || datos.getUser().getId() == null) {
+                        btnLogin.setEnabled(true);
                         Toast.makeText(LoginActivity.this, "Respuesta inesperada del servidor", Toast.LENGTH_SHORT).show();
                         return;
                     }
@@ -149,14 +143,19 @@ public class LoginActivity extends AppCompatActivity {
                     intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
                     startActivity(intent);
                     finish();
-
                 } else {
-                    Toast.makeText(LoginActivity.this, "Correo o contraseña incorrectos", Toast.LENGTH_SHORT).show();
+                    btnLogin.setEnabled(true);
+                    if (response.code() == 429) {
+                        Toast.makeText(LoginActivity.this, "Demasiados intentos. Intentá de nuevo en un minuto.", Toast.LENGTH_LONG).show();
+                    } else {
+                        Toast.makeText(LoginActivity.this, "Correo o contraseña incorrectos", Toast.LENGTH_SHORT).show();
+                    }
                 }
             }
 
             @Override
             public void onFailure(Call<TokenResponse> call, Throwable t) {
+                btnLogin.setEnabled(true);
                 Toast.makeText(LoginActivity.this, "Error de red: Comprueba tu conexión", Toast.LENGTH_LONG).show();
             }
         });

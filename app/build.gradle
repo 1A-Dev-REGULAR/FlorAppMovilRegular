@@ -31,6 +31,7 @@ android {
 
 
         // Dirección base de la API: florapp.baseUrl o, si no está, http://florapp.ip:8000/
+        
 
         // Dirección base de la API, armada con la IP de local.properties
 
@@ -44,10 +45,9 @@ android {
     buildTypes {
         release {
             // El APK de release siempre usa el servidor publicado (HTTPS)
-           // buildConfigField "String", "BASE_URL", "\"https://ericheredia.pythonanywhere.com/\""
+            buildConfigField "String", "BASE_URL", "\"https://ericheredia.pythonanywhere.com/\""
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            buildConfigField "String", "BASE_URL", "\"https://Kiarafernandez2005.pythonanywhere.com/\""
         }
     }
     compileOptions {
