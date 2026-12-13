@@ -1,173 +1,166 @@
-#  FlorApp Móvil - Concientización sobre Flora Autóctona de Córdoba
+# FlorApp Móvil - Concientización sobre Flora Autóctona de Córdoba
 
-> **Extensión Android Nativa** del ecosistema **FlorApp** para la consulta pública, gestión de docentes y concientización sobre la flora nativa de la provincia de Córdoba.
-
----
-
-##  Visión General del Proyecto
-
-**FlorApp Móvil** forma parte de un proyecto integrador desarrollado para el **Instituto Superior Politécnico Córdoba (ISPC)** en la *Tecnicatura Superior en Desarrollo Web y Aplicaciones Digitales*. 
-
-Mientras la Plataforma Web administra integralmente los contenidos y el catálogo (ABM de especies), la **Aplicación Móvil** se enfoca en brindar una **experiencia ágil e interactiva en dispositivos Android**, con soporte para:
-* **Modo Invitado:** Acceso directo para niños y estudiantes para explorar el catálogo y fichas informativas sin requerir registro.
-* **Modo Docente:** Inicio de sesión seguro mediante tokens JWT para la gestión exclusiva, creación, modificación y eliminación de fichas propias.
-* **Modo Administrador:** Control absoluto del sistema mediante paneles de gestión global de fichas de todo el sistema y gestión completa de usuarios y roles.
+> Aplicación **Android nativa** del ecosistema **FlorApp** para la consulta pública, la gestión docente y la concientización sobre la flora nativa de la provincia de Córdoba.
 
 ---
 
-##  Arquitectura y Tecnologías
+## Visión general del proyecto
 
-El proyecto sigue un esquema desacoplado Cliente-Servidor:
+**FlorApp Móvil** es un proyecto integrador desarrollado para el **Instituto Superior Politécnico Córdoba (ISPC)**, en la *Tecnicatura Superior en Desarrollo Web y Aplicaciones Digitales* (módulo Programador de Aplicaciones para Móviles).
 
-* **Cliente Móvil (Frontend):** Android Nativo desarrollado en **Java 17 (JDK 17)** sobre **Android Studio**.
-* **Servidor (Backend):** API REST desarrollada en **Django REST Framework** con base de datos **MySQL** y autenticación **JWT** (JSON Web Tokens).
-* **Protocolo de Comunicación:** HTTP/HTTPS mediante consumo de endpoints JSON.
-* **Diseño UI/UX:** XML con paleta cromática personalizada (fonts, botones y estilos globales).
+La aplicación ofrece una experiencia ágil e interactiva en dispositivos Android, con tres modos de uso:
 
----
-
-##  Flujo de Navegación y Pantallas Principales
-
-1. **Bienvenida / Ingreso:** Verificación automática de sesión guardada localmente u opciones de acceso libre.
-2. **Galería:** Catálogo interactivo con filtros dinámicos mediante un `Spinner` de categorías. Cada ficha muestra imagen, categoría, nombre común y científico; al hacer toque sobre la ficha, la interfaz oculta la imagen temporalmente para desplegar la **descripción detallada**.
-3. **Perfil:** Consulta y modificación de datos personales (`nombre`, `apellido`, `email`) y cierre de sesión seguro.
-4. **Contacto:** Formulario directo de consultas generales accesible tanto para usuarios registrados como para invitados.
-5. **Autenticación:** Formularios de ingreso y registro docente con validaciones en el cliente.
-6. **Panel de Gestión de Docentes:** Visualización exclusiva de las especies creadas por el docente logueado, permitiendo añadir nuevas fichas o actualizar/eliminar las fichas propias. 
-7. **Panel de Gestión de Administradores:** Gestión global de todas las fichas del sistema e interfaz dedicada a la administración de usuarios (creación de cuentas especificando rol, actualización de datos o bajas).
-8. **Barra de Navegación:** Con rol diferido:
-    - *Invitado:* Fichas, Contacto e Ingreso.
-    - *Docente / Administrador:* Fichas, Contacto, Mi Perfil y Gestión.
+* **Modo invitado:** niños y estudiantes exploran el catálogo y las fichas informativas sin registrarse.
+* **Modo docente:** inicio de sesión con token JWT para crear, modificar y eliminar las fichas propias.
+* **Modo administrador:** gestión de todas las fichas del sistema y de los usuarios y sus roles.
 
 ---
 
-##  Estrategia de Ramas y Control de Versiones (GitFlow)
+## Arquitectura y tecnologías
 
-El desarrollo del repositorio se organiza estrictamente mediante **GitFlow**:
+El proyecto sigue un esquema cliente-servidor desacoplado:
 
-* `main`: Contiene únicamente versiones estables y entregables del software.
-* `develop`: Integración de las funcionalidades terminadas y validadas.
-* `Feature/Nombre-InicialApellido`: Ramas de trabajo individual donde cada integrante desarrolla sus funcionalidades antes de enviar un **Pull Request** hacia `develop`.
+| Capa | Tecnología |
+| :--- | :--- |
+| Cliente móvil | Android nativo en **Java 17**, desarrollado en Android Studio |
+| Comunicación | API REST con JSON sobre **HTTPS** (Retrofit / OkHttp y HttpURLConnection) |
+| Imágenes | Glide (carga y caché), Photo Picker de Android (selección desde la galería) |
+| Sesión | `EncryptedSharedPreferences` (token cifrado con el Android Keystore) |
+| Servidor | API REST en **Django REST Framework** con autenticación **JWT** ([repositorio del backend](https://github.com/1A-Dev-REGULAR/FlorAppBackEndRegular)) |
+| Base de datos | MySQL en desarrollo local, SQLite en el servidor publicado |
+| Servidor publicado | [https://ericheredia.pythonanywhere.com](https://ericheredia.pythonanywhere.com/api/flora/categorias/) (PythonAnywhere) |
 
 ---
 
-##  Equipo de Desarrollo (1A> DEVELOPERS)
+## Pantallas y funcionalidades
 
-| Integrante | Rol en el Proyecto |
+1. **Bienvenida / ingreso:** verifica si hay una sesión guardada y ofrece iniciar sesión, registrarse o entrar como invitado.
+2. **Galería:** catálogo de fichas con filtro por categoría.
+   * Cada tarjeta muestra un **carrusel con todas las fotos** de la ficha (circular, con puntitos que marcan la foto actual).
+   * Al tocar la tarjeta, **gira** y muestra la descripción; con otro toque vuelve a las fotos. Si el celular tiene las animaciones desactivadas, el cambio se hace sin girar.
+3. **Perfil:** consulta y modificación de los datos personales, y cierre de sesión.
+4. **Contacto:** formulario de consultas para usuarios registrados e invitados, con validaciones.
+5. **Autenticación:** inicio de sesión y registro docente con validaciones en el cliente (`setError`).
+6. **Gestión del docente:** lista de las fichas propias; alta, edición y baja.
+7. **Gestión del administrador:** todas las fichas del sistema y ABM de usuarios con rol.
+8. **Formulario de fichas:** las imágenes se agregan con el botón **+**, que abre la galería del dispositivo. La foto se comprime (máximo 1280 px y menos de 500 KB) y se sube recién al guardar la ficha.
+9. **Barra de navegación según el rol:**
+   * *Invitado:* Fichas, Contacto e Ingreso.
+   * *Docente / administrador:* Fichas, Contacto, Mi Perfil y Gestión.
+
+---
+
+## Seguridad
+
+* **Token cifrado:** el token JWT se guarda con `EncryptedSharedPreferences`, no en texto plano.
+* **Sesión vencida:** si el servidor responde 401, la app cierra la sesión y vuelve al inicio con el mensaje "Tu sesión venció, volvé a iniciar sesión".
+* **HTTPS obligatorio en release:** la versión de desarrollo permite HTTP solo para probar con un backend local; la versión release exige HTTPS.
+* **Sin datos sensibles en el Logcat:** el registro de red muestra solo los encabezados y oculta el header `Authorization`.
+* **Límite de intentos de login:** si el servidor responde 429 (más de 5 intentos por minuto), la app muestra un aviso.
+* **Fotos sin permisos de almacenamiento:** el Photo Picker entrega solo la foto que elige el usuario.
+
+---
+
+## Estrategia de ramas (GitFlow)
+
+* `main`: versiones estables y entregables.
+* `develop`: integración de las funcionalidades terminadas y revisadas.
+* `feature/<nombre>`: ramas de trabajo individual. Cada cambio llega a `develop` mediante un **Pull Request** revisado por otro integrante.
+
+---
+
+## Equipo de desarrollo (1A> DEVELOPERS)
+
+| Integrante | Rol en el proyecto |
 | :--- | :--- |
 | **Carlos Eduardo Balbastro** | Product Owner / Dev / Tester / Analista de Ciberseguridad |
-| **Ignacio Martín Bentivoglio** | Scrum Master / Dev / Tester / Analista de Ciberseguridad |
 | **Ruben Dario Bosque** | Dev / Tester / Analista de Ciberseguridad |
 | **Kiara Fernandez** | Dev / Tester / Analista de Ciberseguridad |
 | **Eric Victor Hugo Heredia** | Dev / Tester / Analista de Ciberseguridad |
-| **María Florencia Lorenzati** | Scrum Master / Dev / Tester / Analista de Ciberseguridad |
+
+Participaron en los Sprints 1 y 2: **Ignacio Martín Bentivoglio** y **María Florencia Lorenzati** (Scrum Masters / Dev / Tester / Analistas de Ciberseguridad).
 
 ---
 
-##  Requisitos para la Compilación
+## Descargar e instalar la app
 
-* **Android Studio:** Jellyfish / Koala o superior.
+La última versión está en la sección **[Releases](https://github.com/1A-Dev-REGULAR/FlorAppMovilRegular/releases)** del repositorio.
+
+1. Descargar el archivo `.apk` de la última versión desde el celular.
+2. Abrirlo y aceptar la instalación. Si Android lo pide, permitir la instalación desde esa fuente (*Instalar apps desconocidas*).
+3. La app se conecta sola al servidor publicado por HTTPS; no hace falta configurar nada.
+
+---
+
+## Requisitos para compilar
+
+* **Android Studio:** Iguana o superior.
 * **JDK:** Java 17.
-* **Sistema Operativo Objetivo:** Android 8.0 (API Level 26 - Oreo) o superior.
-* **RAM Mínima:** 2 GB.
+* **Dispositivo:** Android 7.0 (API 24) o superior.
 
 ---
-
-##  Configuración de la Conexión con el Backend
-
-La app consume la API REST de Django del repositorio [moduloweb](https://github.com/1Adevelopers/moduloweb).
-La IP del servidor **se configura en un único lugar**: el archivo `Gradle Scripts/local.properties`, que es propio de cada computadora.
 
 ## Instalación y configuración
 
 ### 1. Clonar el repositorio
 
 ```bash
+git clone https://github.com/1A-Dev-REGULAR/FlorAppMovilRegular.git
+```
 
-git clone https://github.com/1Adevelopers/moduloweb.git
+Abrir la carpeta `FlorAppMovilRegular` en Android Studio y esperar a que termine la sincronización de Gradle.
 
-cd moduloweb
+### 2. Elegir a qué servidor se conecta la app
+
+La dirección del servidor se configura en un único lugar: el archivo `local.properties` (en Android Studio: *Gradle Scripts → local.properties*). Ese archivo es propio de cada computadora y no se sube al repositorio.
+
+**Opción A: servidor publicado (recomendada).** Agregar al final de `local.properties`:
 
 ```
+florapp.baseUrl=https://ericheredia.pythonanywhere.com/
+```
+
+**Opción B: backend local.** Levantar el backend en la PC siguiendo el [README del backend](https://github.com/1A-Dev-REGULAR/FlorAppBackEndRegular) con `python manage.py runserver 0.0.0.0:8000`, y agregar la IP de la PC:
+
+```
+florapp.ip=TU_IP
+```
+
+Para obtener la IP, ejecutar `ipconfig` en Windows y copiar la **Dirección IPv4** del adaptador **Wi-Fi** (por ejemplo `192.168.0.74`). No usar IPs de adaptadores virtuales como VirtualBox (`192.168.56.x`). Si no se configura nada, la app usa `10.0.2.2`, que apunta a la PC desde el emulador.
+
+Después de cambiar `local.properties`: **Sync Project** y **Run**.
+
+### Cómo funciona
+
+* `app/build.gradle` lee `florapp.baseUrl` (o arma `http://florapp.ip:8000/`) y genera `BuildConfig.BASE_URL`. Ninguna clase tiene direcciones escritas en el código.
+* La versión **release** siempre usa el servidor publicado por HTTPS, sin importar lo que diga `local.properties`.
+* `app/src/debug/res/xml/network_security_config.xml` permite HTTP **solo en la versión de desarrollo**.
+
+### Usuarios de prueba
+
+* **Backend local:** al cargar los fixtures del backend se crean un administrador y un docente de ejemplo. Sus datos están en el README del backend y **solo sirven para la base local**.
+* **Servidor publicado:** las credenciales no se publican en el repositorio. Se entregan al docente por un medio privado.
 
 ---
 
-### 2. Backend (Django)
+## Pruebas
 
-```bash
+* **Tests unitarios y de UI (Espresso):** ver [Testing.md](Testing.md).
+* **Tests de Appium:** carpeta `appium-tests/`. Requieren la app instalada (identificador `com.ispc.florappmovil.regular`) y Appium Server en `http://127.0.0.1:4723/wd/hub`.
 
-# Acceder al directorio del backend
-cd backend
-
-# Crear entorno virtual
-python -m venv env
-
-# Activar entorno virtual
-# En Windows:
-env\Scripts\activate
-# En Linux/macOS:
-source env/bin/activate
-
-# Instalar dependencias
-pip install -r requirements.txt
-
-#Importante:
-Crear el archivo .env en la carpeta backend (Click derecho en carpeta backend nuevo archivo `.env`, enter)
-Abrir el archivo .env_ejemplo copiar y pegarlo dentro del archivo `.env`, cambiando los parametros de ejemplo por los reales
-
-# Aplicar migraciones
-python manage.py migrate
-
-# Ejecutar el servidor
-python manage.py runserver 0.0.0.0:8000
-
-```
-
-> **Importante:** Antes de correr el backend de FlorApp, es necesario cargar estos fixtures:
-
-    cd 1ADevelopers/backend
-
-    - En la consola escribir:
-        python manage.py loaddata categorias.json
-        python manage.py loaddata usuarios.json
-        python manage.py loaddata especies.json
-
-**De esta manera ya contaremos con 2 usuarios creados con 5 fichas cargadas:**
-- email: admin@gmail.com
-- contraseña: 123456
-
-- email: profe@gmail.com
-- contraseña: 123456
-
-> **** En caso de querer cargar mas fichas, dejamos la biblioteca de especies [Biblioteca Digital](https://docs.google.com/document/d/1L7RHo08NYPlwv7Eu4EYWFAa6pMuoNQeuAel_XPOghBY/edit?tab=t.9k9bncmu1pot#heading=h.be42dv9srvcy)
 ---
 
-### 3. Obtener la IP de tu PC
-
-En una terminal de Windows ejecutar `ipconfig` y copiar la **Dirección IPv4** del adaptador **Wi-Fi** (por ejemplo `192.168.0.74`).
-
-> ⚠️ No usar IPs de adaptadores virtuales como VirtualBox (`192.168.56.x`): el celular no puede alcanzarlas.
-
-### 4. Configurar la IP en la app
-
-> Abrir `local.properties` (en Android Studio: *Gradle Scripts → local.properties*) y agregar al final:
->
->    florapp.ip=TU_IP
-
-Luego hacer **Sync Project** y **Run**. Si la línea no existe, la app usa `10.0.2.2`, que sirve para el emulador.
-
-### ¿Cómo funciona?
-
-* `app/build.gradle` lee `florapp.ip` y genera `BuildConfig.BASE_URL` (`http://TU_IP:8000/`).
-* `RetrofitClient`, `ContactoActivity` y `RegisterActivity` toman la URL desde ahí, sin IPs escritas en el código.
-* `app/src/debug/res/xml/network_security_config.xml` permite HTTP **solo en la versión de desarrollo** (botón Run). La versión *release* usa el archivo de `src/main`, que exige HTTPS.
-
-
-### Solución de problemas
+## Solución de problemas
 
 | Síntoma | Causa probable |
 | :--- | :--- |
-| "Error de red" / "No se pudo conectar con el servidor" | El servidor no se inició con `0.0.0.0:8000`, la IP es incorrecta o el celular está en otra red Wi-Fi. |
-| Desde el celular no carga `http://TU_IP:8000/api/flora/categorias/` | El **firewall de Windows o el antivirus** (por ejemplo, Avast) bloquea el puerto 8000. Permitir el puerto o marcar la red como privada. |
-| Funcionaba y dejó de funcionar | El router cambió la IP de la PC. Volver a revisar `ipconfig` y actualizar `local.properties` y el `.env`. |
-| Error 400 "DisallowedHost" en la consola de Django | Falta la IP en `ALLOWED_HOSTS` del `.env`. |
+| "No se pudo conectar con el servidor" | Con el backend local: el servidor no se inició con `0.0.0.0:8000`, la IP es incorrecta o el celular está en otra red Wi-Fi. |
+| Desde el celular no carga `http://TU_IP:8000/api/flora/categorias/` | El firewall de Windows o el antivirus bloquea el puerto 8000. Permitir el puerto o marcar la red como privada. |
+| Funcionaba y dejó de funcionar (backend local) | El router cambió la IP de la PC. Revisar `ipconfig` y actualizar `local.properties` y el `ALLOWED_HOSTS` del `.env`. |
+| "Tu sesión venció, volvé a iniciar sesión" | El token expiró o el servidor cambió su clave de firma. Volver a iniciar sesión. |
+| Aviso de demasiados intentos al iniciar sesión | Se superaron los 5 intentos por minuto. Esperar un minuto y volver a intentar. |
+| Quedan dos íconos de FlorApp en el celular | Una versión anterior usaba otro identificador. Desinstalar la versión vieja. |
+
+---
+
+> Proyecto académico — Instituto Superior Politécnico Córdoba (ISPC) — Cohorte 2026
