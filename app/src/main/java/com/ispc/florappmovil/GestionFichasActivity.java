@@ -16,6 +16,7 @@ import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.util.ArrayList;
 
 public class GestionFichasActivity extends AppCompatActivity {
 
@@ -66,6 +67,11 @@ public class GestionFichasActivity extends AppCompatActivity {
                 conn.setRequestProperty("Accept", "application/json");
 
                 int responseCode = conn.getResponseCode();
+                if (responseCode == 401) {
+                    conn.disconnect();
+                    runOnUiThread(() -> SessionManager.manejarSesionVencida(this));
+                    return;
+                }
                 if (responseCode == 200) {
                     BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
                     StringBuilder sb = new StringBuilder();
@@ -95,6 +101,7 @@ public class GestionFichasActivity extends AppCompatActivity {
                 String nombreComun = especie.optString("nombre_comun", "Sin nombre");
                 String nombreCientifico = especie.optString("nombre_cientifico", "");
                 String descripcion = especie.optString("descripcion", "");
+                int categoriaId = especie.optInt("categoria", -1);
 
                 JSONObject categoriaDetalle = especie.optJSONObject("categoria_detalle");
                 String nombreCategoria = categoriaDetalle != null ? categoriaDetalle.optString("categoria", "") : "";
@@ -105,6 +112,16 @@ public class GestionFichasActivity extends AppCompatActivity {
                     JSONObject primeraImg = imagenes.optJSONObject(0);
                     if (primeraImg != null) {
                         urlImagen = primeraImg.optString("url", "");
+                    }
+                }
+
+                ArrayList<String> urlsImagenes = new ArrayList<>();
+                if (imagenes != null) {
+                    for (int j = 0; j < imagenes.length(); j++) {
+                        JSONObject img = imagenes.optJSONObject(j);
+                        if (img != null && !img.optString("url", "").isEmpty()) {
+                            urlsImagenes.add(img.optString("url"));
+                        }
                     }
                 }
 
@@ -129,6 +146,8 @@ public class GestionFichasActivity extends AppCompatActivity {
                     intent.putExtra("NOMBRE_COMUN", nombreComun);
                     intent.putExtra("NOMBRE_CIENTIFICO", nombreCientifico);
                     intent.putExtra("DESCRIPCION", descripcion);
+                    intent.putExtra("CATEGORIA_ID", categoriaId);
+                    intent.putStringArrayListExtra("IMAGENES", urlsImagenes);
                     startActivity(intent);
                 });
                 btnBorrar.setOnClickListener(v -> eliminarEspecieBackend(especieId));
@@ -149,6 +168,11 @@ public class GestionFichasActivity extends AppCompatActivity {
                 conn.setRequestProperty("Authorization", "Bearer " + token);
 
                 int responseCode = conn.getResponseCode();
+                if (responseCode == 401) {
+                    conn.disconnect();
+                    runOnUiThread(() -> SessionManager.manejarSesionVencida(this));
+                    return;
+                }
                 runOnUiThread(() -> {
                     if (responseCode == 200 || responseCode == 204) {
                         Toast.makeText(this, "Ficha eliminada con éxito", Toast.LENGTH_SHORT).show();

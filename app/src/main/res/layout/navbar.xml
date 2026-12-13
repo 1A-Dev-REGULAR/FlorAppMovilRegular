@@ -11,7 +11,8 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="1.5dp"
-        android:background="@color/gris" />
+        android:background="@color/gris"
+        android:importantForAccessibility="no" />
 
     <!-- Contenedor botones -->
     <LinearLayout
@@ -32,12 +33,15 @@
             android:layout_marginStart="6dp"
             android:layout_marginEnd="6dp"
             android:orientation="vertical"
-            android:gravity="center">
+            android:gravity="center"
+            android:contentDescription="@string/cd_nav_fichas">
             <ImageView
                 android:id="@+id/imgFichas"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@drawable/icono_ficha"
+                android:contentDescription="@null"
+                android:importantForAccessibility="no"
                 android:tint="@color/black"
                 tools:ignore="UseAppTint" />
             <TextView
@@ -47,7 +51,7 @@
                 android:text="Fichas"
                 android:textSize="12sp"
                 android:fontFamily="@font/poppins_semi_bold"
-                android:textColor="@color/black"/>
+                android:textColor="@color/black" />
         </LinearLayout>
 
         <!-- Botón 2: Contacto -->
@@ -60,12 +64,15 @@
             android:layout_marginStart="6dp"
             android:layout_marginEnd="6dp"
             android:orientation="vertical"
-            android:gravity="center">
+            android:gravity="center"
+            android:contentDescription="@string/cd_nav_contacto">
             <ImageView
                 android:id="@+id/imgContacto"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@drawable/icono_contacto"
+                android:contentDescription="@null"
+                android:importantForAccessibility="no"
                 android:tint="@color/black"
                 tools:ignore="UseAppTint" />
             <TextView
@@ -75,7 +82,7 @@
                 android:text="Contacto"
                 android:textSize="12sp"
                 android:fontFamily="@font/poppins_semi_bold"
-                android:textColor="@color/black"/>
+                android:textColor="@color/black" />
         </LinearLayout>
 
         <!-- Botón 3: Login / Mi Perfil (cambia según el rol) -->
@@ -88,12 +95,15 @@
             android:layout_marginStart="6dp"
             android:layout_marginEnd="6dp"
             android:orientation="vertical"
-            android:gravity="center">
+            android:gravity="center"
+            android:contentDescription="@string/cd_nav_ingreso">
             <ImageView
                 android:id="@+id/imgPerfilLogin"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@drawable/icono_usuario"
+                android:contentDescription="@null"
+                android:importantForAccessibility="no"
                 android:tint="@color/black"
                 tools:ignore="UseAppTint" />
             <TextView
@@ -103,7 +113,7 @@
                 android:text="Ingreso"
                 android:textSize="12sp"
                 android:fontFamily="@font/poppins_semi_bold"
-                android:textColor="@color/black"/>
+                android:textColor="@color/black" />
         </LinearLayout>
 
         <!-- Botón 4: Gestión (oculto p/ invitados) -->
@@ -117,12 +127,15 @@
             android:layout_marginEnd="6dp"
             android:orientation="vertical"
             android:gravity="center"
-            android:visibility="gone">
+            android:visibility="gone"
+            android:contentDescription="@string/cd_nav_gestion">
             <ImageView
                 android:id="@+id/imgGestion"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@drawable/icono_gestion"
+                android:contentDescription="@null"
+                android:importantForAccessibility="no"
                 android:tint="@color/black"
                 tools:ignore="UseAppTint" />
             <TextView
@@ -132,7 +145,7 @@
                 android:text="Gestión"
                 android:textSize="12sp"
                 android:fontFamily="@font/poppins_semi_bold"
-                android:textColor="@color/black"/>
+                android:textColor="@color/black" />
         </LinearLayout>
 
     </LinearLayout>

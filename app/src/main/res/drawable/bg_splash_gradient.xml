@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<selector xmlns:android="http://schemas.android.com/apk/res/android">
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
 
-</selector>
+    <!-- Degradado vertical con la paleta de la app: fondo claro arriba, verde pastel abajo -->
+    <gradient
+        android:angle="270"
+        android:startColor="@color/fondo"
+        android:endColor="@color/verde_pastel"
+        android:type="linear" />
+</shape>

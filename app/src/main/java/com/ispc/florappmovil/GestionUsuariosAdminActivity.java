@@ -81,6 +81,11 @@ public class GestionUsuariosAdminActivity extends AppCompatActivity {
                 conn.setRequestProperty("Accept", "application/json");
 
                 int responseCode = conn.getResponseCode();
+                if (responseCode == 401) {
+                    conn.disconnect();
+                    runOnUiThread(() -> SessionManager.manejarSesionVencida(this));
+                    return;
+                }
                 if (responseCode == 200) {
                     BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
                     StringBuilder sb = new StringBuilder();
@@ -112,8 +117,13 @@ public class GestionUsuariosAdminActivity extends AppCompatActivity {
                 String nombre = usuario.optString("nombre", "");
                 String apellido = usuario.optString("apellido", "");
                 String email = usuario.optString("email", "");
+                int rolId = usuario.optInt("rol", -1);
 
-                // Si el backend te devuelve el rol como objeto o texto:
+                // Respaldo por si el backend serializara "rol" como objeto JSON {"id": ...}
+                if (rolId == -1 && usuario.optJSONObject("rol") != null) {
+                    rolId = usuario.optJSONObject("rol").optInt("id", -1);
+                }
+
                 String rolNombre = usuario.optString("rol_nombre", "Usuario");
 
                 View vistaItem = getLayoutInflater().inflate(R.layout.item_usuario_gestion, contenedorUsuarios, false);
@@ -128,6 +138,7 @@ public class GestionUsuariosAdminActivity extends AppCompatActivity {
                 tvNombreUsuario.setText(nombre + " " + apellido);
                 tvEmailUsuario.setText(email);
 
+                final int rolIdFinal = rolId;
                 btnActualizar.setOnClickListener(v -> {
                     Intent intent = new Intent(GestionUsuariosAdminActivity.this, ABMUsuariosActivity.class);
                     intent.putExtra("MODO", "ACTUALIZAR");
@@ -135,6 +146,7 @@ public class GestionUsuariosAdminActivity extends AppCompatActivity {
                     intent.putExtra("NOMBRE", nombre);
                     intent.putExtra("APELLIDO", apellido);
                     intent.putExtra("EMAIL", email);
+                    intent.putExtra("ROL_ID", rolIdFinal);
                     startActivity(intent);
                 });
 
@@ -158,6 +170,11 @@ public class GestionUsuariosAdminActivity extends AppCompatActivity {
                 conn.setRequestProperty("Authorization", "Bearer " + token);
 
                 int responseCode = conn.getResponseCode();
+                if (responseCode == 401) {
+                    conn.disconnect();
+                    runOnUiThread(() -> SessionManager.manejarSesionVencida(this));
+                    return;
+                }
                 runOnUiThread(() -> {
                     if (responseCode == 200 || responseCode == 204) {
                         Toast.makeText(this, "Usuario eliminado correctamente", Toast.LENGTH_SHORT).show();

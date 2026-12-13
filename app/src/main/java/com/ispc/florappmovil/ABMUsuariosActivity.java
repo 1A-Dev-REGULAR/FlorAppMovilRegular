@@ -31,6 +31,7 @@ public class ABMUsuariosActivity extends AppCompatActivity {
     private Button btnGuardar;
     private String modo = "CREAR";
     private int usuarioId = -1;
+    private int rolIdEditar = -1;
 
     private final List<String> listaRolesNombre = new ArrayList<>();
     private final List<Integer> listaRolesId = new ArrayList<>();
@@ -73,6 +74,7 @@ public class ABMUsuariosActivity extends AppCompatActivity {
             tvGestionUsuarios.setText("Actualizar usuario");
             btnGuardar.setText("Actualizar");
             usuarioId = getIntent().getIntExtra("USUARIO_ID", -1);
+            rolIdEditar = getIntent().getIntExtra("ROL_ID", -1);
             etNombre.setText(getIntent().getStringExtra("NOMBRE"));
             etApellido.setText(getIntent().getStringExtra("APELLIDO"));
             etEmail.setText(getIntent().getStringExtra("EMAIL"));
@@ -149,6 +151,11 @@ public class ABMUsuariosActivity extends AppCompatActivity {
                 }
 
                 int code = conn.getResponseCode();
+                if (code == 401) {
+                    conn.disconnect();
+                    runOnUiThread(() -> SessionManager.manejarSesionVencida(this));
+                    return;
+                }
                 runOnUiThread(() -> {
                     if (code == 200 || code == 201) {
                         Toast.makeText(this, "¡Usuario guardado correctamente!", Toast.LENGTH_SHORT).show();
@@ -198,6 +205,13 @@ public class ABMUsuariosActivity extends AppCompatActivity {
                         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, listaRolesNombre);
                         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
                         spinnerRoles.setAdapter(adapter);
+
+                        if ("ACTUALIZAR".equals(modo) && rolIdEditar != -1) {
+                            int indiceRol = listaRolesId.indexOf(rolIdEditar);
+                            if (indiceRol >= 0) {
+                                spinnerRoles.setSelection(indiceRol);
+                            }
+                        }
                     });
                 }
                 conn.disconnect();

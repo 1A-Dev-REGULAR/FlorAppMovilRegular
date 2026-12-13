@@ -2,11 +2,12 @@ package com.ispc.florappmovil;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.TextUtils;
+import android.util.Patterns;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.TextView;
 import android.widget.Toast;
-import android.util.Patterns;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -14,6 +15,10 @@ import com.ispc.florappmovil.api.FlorAppApi;
 import com.ispc.florappmovil.api.RetrofitClient;
 import com.ispc.florappmovil.models.Usuario;
 
+import java.io.IOException;
+import java.util.Locale;
+
+import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -89,17 +94,41 @@ public class ProfileActivity extends AppCompatActivity {
 
     // PUT /api/usuarios/{id}/ : guarda los cambios del perfil
     private void actualizarPerfil() {
-        String nombre = etNombre.getText().toString().trim();
-        String apellido = etApellido.getText().toString().trim();
-        String email = etEmail.getText().toString().trim();
+        String nombre = etNombre.getText() != null ? etNombre.getText().toString().trim() : "";
+        String apellido = etApellido.getText() != null ? etApellido.getText().toString().trim() : "";
+        String email = etEmail.getText() != null ? etEmail.getText().toString().trim() : "";
 
-        if (nombre.isEmpty() || apellido.isEmpty() || email.isEmpty()) {
-            Toast.makeText(this, "Por favor complete todos los campos", Toast.LENGTH_SHORT).show();
-            return;
+        limpiarErrores();
+
+        boolean esValido = true;
+        View primerCampoError = null;
+
+        if (!esNombreOApellidoValido(nombre)) {
+            etNombre.setError("Ingresá un nombre de 2 a 100 caracteres (solo letras y espacios)");
+            primerCampoError = etNombre;
+            esValido = false;
         }
-        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-            etEmail.setError("Ingrese un correo electrónico válido");
-            etEmail.requestFocus();
+
+        if (!esNombreOApellidoValido(apellido)) {
+            etApellido.setError("Ingresá un apellido de 2 a 100 caracteres (solo letras y espacios)");
+            if (primerCampoError == null) {
+                primerCampoError = etApellido;
+            }
+            esValido = false;
+        }
+
+        if (TextUtils.isEmpty(email) || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+            etEmail.setError("Ingresá un correo electrónico válido");
+            if (primerCampoError == null) {
+                primerCampoError = etEmail;
+            }
+            esValido = false;
+        }
+
+        if (!esValido) {
+            if (primerCampoError != null) {
+                primerCampoError.requestFocus();
+            }
             return;
         }
 
@@ -117,8 +146,7 @@ public class ProfileActivity extends AppCompatActivity {
                         } else if (response.code() == 401) {
                             sesionVencida();
                         } else if (response.code() == 400) {
-                            Toast.makeText(ProfileActivity.this,
-                                    "Datos inválidos o el email ya está en uso", Toast.LENGTH_LONG).show();
+                            manejarError400(response.errorBody());
                         } else if (response.code() == 403) {
                             Toast.makeText(ProfileActivity.this,
                                     "No tenés permiso para modificar este perfil", Toast.LENGTH_LONG).show();
@@ -135,6 +163,47 @@ public class ProfileActivity extends AppCompatActivity {
                                 "Error de red: comprobá tu conexión", Toast.LENGTH_LONG).show();
                     }
                 });
+    }
+
+    private boolean esNombreOApellidoValido(String valor) {
+        if (TextUtils.isEmpty(valor) || valor.length() < 2 || valor.length() > 100) {
+            return false;
+        }
+        return valor.matches("^[\\p{L} ]+$");
+    }
+
+    private void limpiarErrores() {
+        etNombre.setError(null);
+        etApellido.setError(null);
+        etEmail.setError(null);
+    }
+
+    private void manejarError400(ResponseBody errorBody) {
+        String detalle = leerCuerpoError(errorBody);
+        String detalleLower = detalle.toLowerCase(Locale.ROOT);
+
+        if (detalleLower.contains("email") || detalleLower.contains("correo")
+                || detalleLower.contains("existe") || detalleLower.contains("already")
+                || detalleLower.contains("unique")) {
+            etEmail.setError("Este correo electrónico ya está en uso");
+            etEmail.requestFocus();
+            return;
+        }
+
+        Toast.makeText(this,
+                detalle.isEmpty() ? "Datos inválidos" : detalle,
+                Toast.LENGTH_LONG).show();
+    }
+
+    private String leerCuerpoError(ResponseBody errorBody) {
+        if (errorBody == null) {
+            return "";
+        }
+        try {
+            return errorBody.string();
+        } catch (IOException e) {
+            return "";
+        }
     }
 
     // El token venció (dura 30 minutos): se borra la sesión y se pide login otra vez

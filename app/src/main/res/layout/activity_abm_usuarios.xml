@@ -122,15 +122,18 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="5dp"
             android:textStyle="bold"
+            android:labelFor="@+id/spinnerRoles"
             android:text="Tipo de perfil" />
 
         <Spinner
             android:id="@+id/spinnerRoles"
             android:layout_width="match_parent"
-            android:layout_height="48dp"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
             android:background="@drawable/spinner_background"
-            android:popupBackground="@color/gris"
-            android:layout_marginBottom="24dp"/>
+            android:popupBackground="@drawable/spinner_popup_bg"
+            android:contentDescription="@string/cd_spinner_rol_usuario"
+            android:layout_marginBottom="24dp" />
 
         <!-- Botones Guardar / Actualizar y Cancelar -->
         <LinearLayout
@@ -149,7 +152,7 @@
                 android:textColor="@color/white"
                 android:backgroundTint="@color/verde2"
                 android:layout_marginEnd="5dp"
-                style="@style/BotonEstilo"/>
+                style="@style/BotonEstilo" />
 
             <Button
                 android:id="@+id/btnCancelar"
@@ -161,7 +164,7 @@
                 android:textColor="@color/white"
                 android:backgroundTint="@color/verde2"
                 android:layout_marginStart="5dp"
-                style="@style/BotonEstilo"/>
+                style="@style/BotonEstilo" />
         </LinearLayout>
 
     </LinearLayout>

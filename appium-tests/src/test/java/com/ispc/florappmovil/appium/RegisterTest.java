@@ -20,7 +20,7 @@ import static org.junit.Assert.assertTrue;
 public class RegisterTest {
 
     private static final String APPIUM_URL = "http://127.0.0.1:4723";
-    private static final String PAQUETE = "com.ispc.florappmovil";
+    private static final String PAQUETE = "com.ispc.florappmovil.regular";
 
     private AndroidDriver driver;
     private WebDriverWait espera;
@@ -30,7 +30,7 @@ public class RegisterTest {
 
         UiAutomator2Options opciones = new UiAutomator2Options()
                 .setAppPackage(PAQUETE)
-                .setAppActivity(".SplashActivity")
+                .setAppActivity("com.ispc.florappmovil.SplashActivity")
                 .setNoReset(false)
                 .setNewCommandTimeout(Duration.ofSeconds(120))
                 .setUiautomator2ServerInstallTimeout(Duration.ofSeconds(120))

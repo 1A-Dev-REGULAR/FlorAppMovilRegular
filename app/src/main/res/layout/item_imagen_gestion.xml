@@ -14,17 +14,19 @@
         android:layout_height="50dp"
         android:scaleType="centerCrop"
         android:background="@drawable/input_fondo"
-        android:layout_marginRight="8dp"/>
+        android:contentDescription="@string/cd_imagen_ficha"
+        android:layout_marginEnd="8dp" />
 
     <!-- Botón Eliminar -->
     <Button
         android:id="@+id/btnEliminarImagen"
         android:layout_width="0dp"
         android:layout_weight="1"
-        android:layout_height="45dp"
+        android:layout_height="48dp"
+        android:minHeight="48dp"
         android:text="Eliminar"
         android:textAllCaps="false"
-        android:textColor="@color/white"
+        android:textColor="@color/texto_principal"
         android:backgroundTint="@color/rojo_pastel"
-        style="@style/BotonEstilo"/>
+        style="@style/BotonEstilo" />
 </LinearLayout>
