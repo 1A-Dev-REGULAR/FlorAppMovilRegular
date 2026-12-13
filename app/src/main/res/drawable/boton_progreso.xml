@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item android:drawable="@drawable/boton_redondeado" />
+
+
+    <item android:id="@+id/capa_relleno">
+        <clip
+            android:clipOrientation="horizontal"
+            android:drawable="@drawable/boton_cargando"
+            android:gravity="left" />
+    </item>
+
+</layer-list>

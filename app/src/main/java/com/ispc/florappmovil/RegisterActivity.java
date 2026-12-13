@@ -22,6 +22,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.ispc.florappmovil.api.RetrofitClient;
+import com.ispc.florappmovil.util.BotonCarga;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -178,7 +179,7 @@ public class RegisterActivity extends AppCompatActivity {
     }
 
     private void registrarEnBackend(String nombre, String apellido, String email, String password) {
-        actualizarBotonRegistrar(false);
+        BotonCarga.iniciar(btnRegistrar, "Registrando…");
 
         Usuario usuario = new Usuario(nombre, apellido, email, password);
         FlorAppApi api = RetrofitClient.getClient().create(FlorAppApi.class);
@@ -187,7 +188,7 @@ public class RegisterActivity extends AppCompatActivity {
         call.enqueue(new Callback<Usuario>() {
             @Override
             public void onResponse(Call<Usuario> call, Response<Usuario> response) {
-                actualizarBotonRegistrar(cbTerminos.isChecked());
+                BotonCarga.detener(btnRegistrar);
 
                 if (response.code() == 201) {
                     Toast.makeText(RegisterActivity.this, "Cuenta creada correctamente", Toast.LENGTH_LONG).show();
@@ -202,7 +203,7 @@ public class RegisterActivity extends AppCompatActivity {
 
             @Override
             public void onFailure(Call<Usuario> call, Throwable t) {
-                actualizarBotonRegistrar(cbTerminos.isChecked());
+                BotonCarga.detener(btnRegistrar);
                 Toast.makeText(RegisterActivity.this, "No se pudo conectar con el servidor", Toast.LENGTH_LONG).show();
             }
         });
