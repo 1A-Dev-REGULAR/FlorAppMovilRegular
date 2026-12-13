@@ -1,472 +1,166 @@
-#  FlorApp Móvil - Concientización sobre Flora Autóctona de Córdoba
+# FlorApp Móvil - Concientización sobre Flora Autóctona de Córdoba
 
-> **Extensión Android Nativa** del ecosistema **FlorApp** para la consulta pública, gestión de docentes y concientización sobre la flora nativa de la provincia de Córdoba.
-
----
-
-##  Visión General del Proyecto
-
-**FlorApp Móvil** forma parte de un proyecto integrador desarrollado para el **Instituto Superior Politécnico Córdoba (ISPC)** en la *Tecnicatura Superior en Desarrollo Web y Aplicaciones Digitales*. 
-
-Mientras la Plataforma Web administra integralmente los contenidos y el catálogo (ABM de especies), la **Aplicación Móvil** se enfoca en brindar una **experiencia ágil e interactiva en dispositivos Android**, con soporte para:
-* **Modo Invitado:** Acceso directo para niños y estudiantes para explorar el catálogo y fichas informativas sin requerir registro.
-* **Modo Docente:** Inicio de sesión seguro mediante tokens JWT para la gestión exclusiva, creación, modificación y eliminación de fichas propias.
-* **Modo Administrador:** Control absoluto del sistema mediante paneles de gestión global de fichas de todo el sistema y gestión completa de usuarios y roles.
+> Aplicación **Android nativa** del ecosistema **FlorApp** para la consulta pública, la gestión docente y la concientización sobre la flora nativa de la provincia de Córdoba.
 
 ---
 
-##  Arquitectura y Tecnologías
+## Visión general del proyecto
 
-El proyecto sigue un esquema desacoplado Cliente-Servidor:
+**FlorApp Móvil** es un proyecto integrador desarrollado para el **Instituto Superior Politécnico Córdoba (ISPC)**, en la *Tecnicatura Superior en Desarrollo Web y Aplicaciones Digitales* (módulo Programador de Aplicaciones para Móviles).
 
-* **Cliente Móvil (Frontend):** Android Nativo desarrollado en **Java 17 (JDK 17)** sobre **Android Studio**.
-* **Servidor (Backend):** API REST desarrollada en **Django REST Framework** con base de datos **MySQL** y autenticación **JWT** (JSON Web Tokens).
-* **Protocolo de Comunicación:** HTTP/HTTPS mediante consumo de endpoints JSON.
-* **Diseño UI/UX:** XML con paleta cromática personalizada (fonts, botones y estilos globales).
+La aplicación ofrece una experiencia ágil e interactiva en dispositivos Android, con tres modos de uso:
 
----
-
-##  Flujo de Navegación y Pantallas Principales
-
-1. **Bienvenida / Ingreso:** Verificación automática de sesión guardada localmente u opciones de acceso libre.
-2. **Galería:** Catálogo interactivo con filtros dinámicos mediante un `Spinner` de categorías. Cada ficha muestra imagen, categoría, nombre común y científico; al hacer toque sobre la ficha, la interfaz oculta la imagen temporalmente para desplegar la **descripción detallada**.
-3. **Perfil:** Consulta y modificación de datos personales (`nombre`, `apellido`, `email`) y cierre de sesión seguro.
-4. **Contacto:** Formulario directo de consultas generales accesible tanto para usuarios registrados como para invitados.
-5. **Autenticación:** Formularios de ingreso y registro docente con validaciones en el cliente.
-6. **Panel de Gestión de Docentes:** Visualización exclusiva de las especies creadas por el docente logueado, permitiendo añadir nuevas fichas o actualizar/eliminar las fichas propias. 
-7. **Panel de Gestión de Administradores:** Gestión global de todas las fichas del sistema e interfaz dedicada a la administración de usuarios (creación de cuentas especificando rol, actualización de datos o bajas).
-8. **Barra de Navegación:** Con rol diferido:
-    - *Invitado:* Fichas, Contacto e Ingreso.
-    - *Docente / Administrador:* Fichas, Contacto, Mi Perfil y Gestión.
+* **Modo invitado:** niños y estudiantes exploran el catálogo y las fichas informativas sin registrarse.
+* **Modo docente:** inicio de sesión con token JWT para crear, modificar y eliminar las fichas propias.
+* **Modo administrador:** gestión de todas las fichas del sistema y de los usuarios y sus roles.
 
 ---
 
-##  Estrategia de Ramas y Control de Versiones (GitFlow)
+## Arquitectura y tecnologías
 
-El desarrollo del repositorio se organiza estrictamente mediante **GitFlow**:
+El proyecto sigue un esquema cliente-servidor desacoplado:
 
-* `main`: Contiene únicamente versiones estables y entregables del software.
-* `develop`: Integración de las funcionalidades terminadas y validadas.
-* `Feature/Nombre-InicialApellido`: Ramas de trabajo individual donde cada integrante desarrolla sus funcionalidades antes de enviar un **Pull Request** hacia `develop`.
+| Capa | Tecnología |
+| :--- | :--- |
+| Cliente móvil | Android nativo en **Java 17**, desarrollado en Android Studio |
+| Comunicación | API REST con JSON sobre **HTTPS** (Retrofit / OkHttp y HttpURLConnection) |
+| Imágenes | Glide (carga y caché), Photo Picker de Android (selección desde la galería) |
+| Sesión | `EncryptedSharedPreferences` (token cifrado con el Android Keystore) |
+| Servidor | API REST en **Django REST Framework** con autenticación **JWT** ([repositorio del backend](https://github.com/1A-Dev-REGULAR/FlorAppBackEndRegular)) |
+| Base de datos | MySQL en desarrollo local, SQLite en el servidor publicado |
+| Servidor publicado | [https://ericheredia.pythonanywhere.com](https://ericheredia.pythonanywhere.com/api/flora/categorias/) (PythonAnywhere) |
 
 ---
 
-##  Equipo de Desarrollo (1A> DEVELOPERS)
+## Pantallas y funcionalidades
 
-| Integrante | Rol en el Proyecto |
+1. **Bienvenida / ingreso:** verifica si hay una sesión guardada y ofrece iniciar sesión, registrarse o entrar como invitado.
+2. **Galería:** catálogo de fichas con filtro por categoría.
+   * Cada tarjeta muestra un **carrusel con todas las fotos** de la ficha (circular, con puntitos que marcan la foto actual).
+   * Al tocar la tarjeta, **gira** y muestra la descripción; con otro toque vuelve a las fotos. Si el celular tiene las animaciones desactivadas, el cambio se hace sin girar.
+3. **Perfil:** consulta y modificación de los datos personales, y cierre de sesión.
+4. **Contacto:** formulario de consultas para usuarios registrados e invitados, con validaciones.
+5. **Autenticación:** inicio de sesión y registro docente con validaciones en el cliente (`setError`).
+6. **Gestión del docente:** lista de las fichas propias; alta, edición y baja.
+7. **Gestión del administrador:** todas las fichas del sistema y ABM de usuarios con rol.
+8. **Formulario de fichas:** las imágenes se agregan con el botón **+**, que abre la galería del dispositivo. La foto se comprime (máximo 1280 px y menos de 500 KB) y se sube recién al guardar la ficha.
+9. **Barra de navegación según el rol:**
+   * *Invitado:* Fichas, Contacto e Ingreso.
+   * *Docente / administrador:* Fichas, Contacto, Mi Perfil y Gestión.
+
+---
+
+## Seguridad
+
+* **Token cifrado:** el token JWT se guarda con `EncryptedSharedPreferences`, no en texto plano.
+* **Sesión vencida:** si el servidor responde 401, la app cierra la sesión y vuelve al inicio con el mensaje "Tu sesión venció, volvé a iniciar sesión".
+* **HTTPS obligatorio en release:** la versión de desarrollo permite HTTP solo para probar con un backend local; la versión release exige HTTPS.
+* **Sin datos sensibles en el Logcat:** el registro de red muestra solo los encabezados y oculta el header `Authorization`.
+* **Límite de intentos de login:** si el servidor responde 429 (más de 5 intentos por minuto), la app muestra un aviso.
+* **Fotos sin permisos de almacenamiento:** el Photo Picker entrega solo la foto que elige el usuario.
+
+---
+
+## Estrategia de ramas (GitFlow)
+
+* `main`: versiones estables y entregables.
+* `develop`: integración de las funcionalidades terminadas y revisadas.
+* `feature/<nombre>`: ramas de trabajo individual. Cada cambio llega a `develop` mediante un **Pull Request** revisado por otro integrante.
+
+---
+
+## Equipo de desarrollo (1A> DEVELOPERS)
+
+| Integrante | Rol en el proyecto |
 | :--- | :--- |
 | **Carlos Eduardo Balbastro** | Product Owner / Dev / Tester / Analista de Ciberseguridad |
-| **Ignacio Martín Bentivoglio** | Scrum Master / Dev / Tester / Analista de Ciberseguridad |
 | **Ruben Dario Bosque** | Dev / Tester / Analista de Ciberseguridad |
 | **Kiara Fernandez** | Dev / Tester / Analista de Ciberseguridad |
 | **Eric Victor Hugo Heredia** | Dev / Tester / Analista de Ciberseguridad |
-| **María Florencia Lorenzati** | Scrum Master / Dev / Tester / Analista de Ciberseguridad |
+
+Participaron en los Sprints 1 y 2: **Ignacio Martín Bentivoglio** y **María Florencia Lorenzati** (Scrum Masters / Dev / Tester / Analistas de Ciberseguridad).
 
 ---
 
-##  Requisitos para la Compilación
+## Descargar e instalar la app
 
-* **Android Studio:** Jellyfish / Koala o superior.
+La última versión está en la sección **[Releases](https://github.com/1A-Dev-REGULAR/FlorAppMovilRegular/releases)** del repositorio.
+
+1. Descargar el archivo `.apk` de la última versión desde el celular.
+2. Abrirlo y aceptar la instalación. Si Android lo pide, permitir la instalación desde esa fuente (*Instalar apps desconocidas*).
+3. La app se conecta sola al servidor publicado por HTTPS; no hace falta configurar nada.
+
+---
+
+## Requisitos para compilar
+
+* **Android Studio:** Iguana o superior.
 * **JDK:** Java 17.
-* **Sistema Operativo Objetivo:** Android 8.0 (API Level 26 - Oreo) o superior.
-* **RAM Mínima:** 2 GB.
+* **Dispositivo:** Android 7.0 (API 24) o superior.
 
 ---
-
-##  Configuración de la Conexión con el Backend
-
-La app consume la API REST de Django del repositorio [moduloweb](https://github.com/1Adevelopers/moduloweb).
-La IP del servidor **se configura en un único lugar**: el archivo `Gradle Scripts/local.properties`, que es propio de cada computadora.
 
 ## Instalación y configuración
 
 ### 1. Clonar el repositorio
 
 ```bash
+git clone https://github.com/1A-Dev-REGULAR/FlorAppMovilRegular.git
+```
 
-git clone https://github.com/1Adevelopers/moduloweb.git
+Abrir la carpeta `FlorAppMovilRegular` en Android Studio y esperar a que termine la sincronización de Gradle.
 
-cd moduloweb
+### 2. Elegir a qué servidor se conecta la app
+
+La dirección del servidor se configura en un único lugar: el archivo `local.properties` (en Android Studio: *Gradle Scripts → local.properties*). Ese archivo es propio de cada computadora y no se sube al repositorio.
+
+**Opción A: servidor publicado (recomendada).** Agregar al final de `local.properties`:
 
 ```
+florapp.baseUrl=https://ericheredia.pythonanywhere.com/
+```
+
+**Opción B: backend local.** Levantar el backend en la PC siguiendo el [README del backend](https://github.com/1A-Dev-REGULAR/FlorAppBackEndRegular) con `python manage.py runserver 0.0.0.0:8000`, y agregar la IP de la PC:
+
+```
+florapp.ip=TU_IP
+```
+
+Para obtener la IP, ejecutar `ipconfig` en Windows y copiar la **Dirección IPv4** del adaptador **Wi-Fi** (por ejemplo `192.168.0.74`). No usar IPs de adaptadores virtuales como VirtualBox (`192.168.56.x`). Si no se configura nada, la app usa `10.0.2.2`, que apunta a la PC desde el emulador.
+
+Después de cambiar `local.properties`: **Sync Project** y **Run**.
+
+### Cómo funciona
+
+* `app/build.gradle` lee `florapp.baseUrl` (o arma `http://florapp.ip:8000/`) y genera `BuildConfig.BASE_URL`. Ninguna clase tiene direcciones escritas en el código.
+* La versión **release** siempre usa el servidor publicado por HTTPS, sin importar lo que diga `local.properties`.
+* `app/src/debug/res/xml/network_security_config.xml` permite HTTP **solo en la versión de desarrollo**.
+
+### Usuarios de prueba
+
+* **Backend local:** al cargar los fixtures del backend se crean un administrador y un docente de ejemplo. Sus datos están en el README del backend y **solo sirven para la base local**.
+* **Servidor publicado:** las credenciales no se publican en el repositorio. Se entregan al docente por un medio privado.
 
 ---
 
-### 2. Backend (Django)
+## Pruebas
 
-```bash
+* **Tests unitarios y de UI (Espresso):** ver [Testing.md](Testing.md).
+* **Tests de Appium:** carpeta `appium-tests/`. Requieren la app instalada (identificador `com.ispc.florappmovil.regular`) y Appium Server en `http://127.0.0.1:4723/wd/hub`.
 
-# Acceder al directorio del backend
-cd backend
-
-# Crear entorno virtual
-python -m venv env
-
-# Activar entorno virtual
-# En Windows:
-env\Scripts\activate
-# En Linux/macOS:
-source env/bin/activate
-
-# Instalar dependencias
-pip install -r requirements.txt
-
-#Importante:
-Crear el archivo .env en la carpeta backend (Click derecho en carpeta backend nuevo archivo `.env`, enter)
-Abrir el archivo .env_ejemplo copiar y pegarlo dentro del archivo `.env`, cambiando los parametros de ejemplo por los reales
-
-# Aplicar migraciones
-python manage.py migrate
-
-# Ejecutar el servidor
-python manage.py runserver 0.0.0.0:8000
-
-```
-
-> **Importante:** Antes de correr el backend de FlorApp, es necesario cargar estos fixtures:
-
-    cd 1ADevelopers/backend
-
-    - En la consola escribir:
-        python manage.py loaddata categorias.json
-        python manage.py loaddata usuarios.json
-        python manage.py loaddata especies.json
-
-**De esta manera ya contaremos con 2 usuarios creados con 5 fichas cargadas:**
-- email: admin@gmail.com
-- contraseña: 123456
-
-- email: profe@gmail.com
-- contraseña: 123456
-
-> **** En caso de querer cargar mas fichas, dejamos la biblioteca de especies [Biblioteca Digital](https://docs.google.com/document/d/1L7RHo08NYPlwv7Eu4EYWFAa6pMuoNQeuAel_XPOghBY/edit?tab=t.9k9bncmu1pot#heading=h.be42dv9srvcy)
 ---
 
-### 3. Obtener la IP de tu PC
-
-En una terminal de Windows ejecutar `ipconfig` y copiar la **Dirección IPv4** del adaptador **Wi-Fi** (por ejemplo `192.168.0.74`).
-
-> ⚠️ No usar IPs de adaptadores virtuales como VirtualBox (`192.168.56.x`): el celular no puede alcanzarlas.
-
-### 4. Configurar la IP en la app
-
-> Abrir `local.properties` (en Android Studio: *Gradle Scripts → local.properties*) y agregar al final:
->
->    florapp.ip=TU_IP
-
-Luego hacer **Sync Project** y **Run**. Si la línea no existe, la app usa `10.0.2.2`, que sirve para el emulador.
-
-### ¿Cómo funciona?
-
-* `app/build.gradle` lee `florapp.ip` y genera `BuildConfig.BASE_URL` (`http://TU_IP:8000/`).
-* `RetrofitClient`, `ContactoActivity` y `RegisterActivity` toman la URL desde ahí, sin IPs escritas en el código.
-* `app/src/debug/res/xml/network_security_config.xml` permite HTTP **solo en la versión de desarrollo** (botón Run). La versión *release* usa el archivo de `src/main`, que exige HTTPS.
-
-
-### Solución de problemas
+## Solución de problemas
 
 | Síntoma | Causa probable |
 | :--- | :--- |
-| "Error de red" / "No se pudo conectar con el servidor" | El servidor no se inició con `0.0.0.0:8000`, la IP es incorrecta o el celular está en otra red Wi-Fi. |
-| Desde el celular no carga `http://TU_IP:8000/api/flora/categorias/` | El **firewall de Windows o el antivirus** (por ejemplo, Avast) bloquea el puerto 8000. Permitir el puerto o marcar la red como privada. |
-| Funcionaba y dejó de funcionar | El router cambió la IP de la PC. Volver a revisar `ipconfig` y actualizar `local.properties` y el `.env`. |
-| Error 400 "DisallowedHost" en la consola de Django | Falta la IP en `ALLOWED_HOSTS` del `.env`. |
-
-# Deploy del Backend de FlorApp en PythonAnywhere
-
-Guía completa paso a paso para publicar, configurar, actualizar y mantener el backend de FlorApp (API Django REST) en PythonAnywhere, basada en el deploy realizado el 05/12/2026 por el equipo 1A-Developers - TSDWAD - ISPC.
-
-Importante: Donde en los ejemplos o rutas figura ericheredia o [ericheredia.pythonanywhere.com](https://ericheredia.pythonanywhere.com), quien ejecute el despliegue en su propia cuenta debe reemplazarlo por su propio nombre de usuario de PythonAnywhere. Este documento no incluye contraseñas ni claves secretas.
-
-## Tabla de contenidos
-
-1. Datos generales
-2. Requisitos y decisiones técnicas
-3. Parte 1: Cambios en el repositorio del backend
-4. Parte 2: Preparar el servidor
-5. Parte 3: Configurar la Web app
-6. Parte 4: Conectar la app Android
-7. Actualizar el deploy
-8. Problemas encontrados y soluciones
-9. Seguridad y mantenimiento
-
-## Datos generales
-
-URL pública: [https://ericheredia.pythonanywhere.com/](https://ericheredia.pythonanywhere.com/)
-Prueba rápida: [https://ericheredia.pythonanywhere.com/api/flora/categorias/](https://ericheredia.pythonanywhere.com/api/flora/categorias/) → 200 OK
-Admin de Django: [https://ericheredia.pythonanywhere.com/admin/](https://ericheredia.pythonanywhere.com/admin/)
-Proveedor: PythonAnywhere, plan gratuito (Beginner)
-Cuenta: ericheredia (Eric Heredia)
-Repositorio: [https://github.com/1A-Dev-REGULAR/FlorAppBackEndRegular](https://github.com/1A-Dev-REGULAR/FlorAppBackEndRegular)
-Rama desplegada originalmente: feature/deploy (pasa a develop al mergear su PR y a main en G5)
-Carpeta del proyecto en el servidor: /home/ericheredia/FlorAppBackEndRegular/1ADevelopers/backend
-Entorno virtual: /home/ericheredia/.virtualenvs/florapp-venv (Python 3.11)
-Base de datos: SQLite: db.sqlite3 en la carpeta del backend
-Archivos estáticos: /home/ericheredia/FlorAppBackEndRegular/1ADevelopers/backend/staticfiles
-Framework: Django 4.2.30 + Django REST Framework 3.17.1 + SimpleJWT 5.5.1
-
-## Requisitos y decisiones técnicas
-
-### Requisitos previos
-
-- Una cuenta en [https://www.pythonanywhere.com](https://www.pythonanywhere.com) (plan gratuito).
-- Acceso al repositorio del backend en GitHub (el repositorio es público: clonar no pide usuario).
-- El repositorio local del backend y de la app, con permiso para crear ramas y Pull Requests (PR).
-- Postman para probar la API.
-
-### Decisiones técnicas
-
-SQLite en el servidor, MySQL en local: Las cuentas gratuitas creadas después del 15/01/2026 no incluyen MySQL. La variable DB_ENGINE del .env elige el motor; sin ella se usa MySQL, así que las PC del equipo no cambian.
-Web app con Manual configuration: La opción "Django" del asistente crea un proyecto nuevo y vacío. Con Manual se usa el proyecto clonado.
-Python 3.11: Compatible con Django 4.2; tiene que coincidir entre el entorno virtual y la Web app.
-.env propio del servidor con una SECRET_KEY nueva: Si se usara la misma clave que en local, quien la conozca podría firmar tokens JWT válidos para el servidor.
-Rama y PR separados para el deploy (feature/deploy): Los cambios de configuración no se mezclan con otros PR abiertos y cada PR se revisa por su tema.
-
-### Límites del plan gratuito
-
-- Una sola Web app en [usuario.pythonanywhere.com](https://usuario.pythonanywhere.com).
-- 2 consolas.
-- 512 MB de disco.
-- 100 segundos de CPU por día.
-- Acceso a internet saliente solo a sitios permitidos (GitHub y PyPI lo están).
-
-## Parte 1: Cambios en el repositorio del backend
-
-Se hacen una sola vez y ya están en la rama feature/deploy (PR a develop). Quien repita el deploy no los vuelve a hacer: solo verifica que estén.
-
-### Paso 1.1 – Crear la rama desde develop
-
-En la terminal Bash local, dentro de la carpeta del repositorio:
-git fetch origin
-git checkout -b feature/deploy origin/develop
-El origin/develop final es obligatorio: sin él, la rama sale de la rama actual y arrastra sus commits.
-
-### Paso 1.2 – Motor de base de datos por .env
-
-En 1ADevelopers/backend/floraCbapp/settings.py, reemplazar el bloque DATABASES por:
-
-## Motor de base de datos según el entorno (.env):
-
-## DB_ENGINE=mysql  -> desarrollo local con MySQL (valor por defecto)
-
-## DB_ENGINE=sqlite -> servidor de PythonAnywhere (cuenta gratuita sin MySQL)
-
-DB_ENGINE = os.getenv('DB_ENGINE', 'mysql')
-if DB_ENGINE == 'sqlite':
-DATABASES = {
-'default': {
-'ENGINE': 'django.db.backends.sqlite3',
-'NAME': BASE_DIR / 'db.sqlite3',
-}
-}
-else:
-DATABASES = {
-'default': {
-'ENGINE': 'django.db.backends.mysql',
-'NAME': os.getenv('DB_NAME', 'tu_base_de_datos'),
-'USER': os.getenv('DB_USER', 'root'),
-'PASSWORD': os.getenv('DB_PASSWORD', ''),
-'HOST': os.getenv('DB_HOST', '[localhost](https://localhost)'),
-'PORT': os.getenv('DB_PORT', '3306'),
-'OPTIONS': {
-'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
-},
-}
-}
-
-### Paso 1.3 – Carpeta de estáticos
-
-En el mismo archivo (1ADevelopers/backend/floraCbapp/settings.py), debajo de STATIC_URL:
-STATIC_ROOT = BASE_DIR / 'staticfiles'
-Sin esto, collectstatic no tiene dónde copiar y el admin se ve sin estilos con DEBUG=False.
-
-### Paso 1.4 – Ignorar lo que genera el servidor
-
-Al final de 1ADevelopers/backend/.gitignore:
-
-# Deploy (PythonAnywhere)
-
-db.sqlite3
-staticfiles/
-
-### Paso 1.5 – Documentar la variable nueva
-
-Al final de 1ADevelopers/backend/.env_modelo (sin valores secretos):
-
-# Motor de base de datos: mysql (local) o sqlite (PythonAnywhere)
-
-DB_ENGINE=mysql
-
-### Paso 1.6 – Probar en local, commit, push y PR
-
-Con runserver, [http://127.0.0.1:8000/api/flora/categorias/](http://127.0.0.1:8000/api/flora/categorias/) tiene que responder 200 leyendo de MySQL. Después:
-git add 1ADevelopers/backend/.env_modelo 1ADevelopers/backend/.gitignore 1ADevelopers/backend/floraCbapp/settings.py
-git commit -m "chore: configurar SQLite opcional y STATIC_ROOT para el deploy en PythonAnywhere"
-git push -u origin feature/deploy
-Crear el PR: base develop, compare feature/deploy, con un revisor del equipo.
-
-## Parte 2: Preparar el servidor
-
-Todo se escribe en una consola Bash de PythonAnywhere: Dashboard → Consoles → New console: Bash. Para pegar en esa consola se usa Ctrl + Shift + V o clic derecho → Pegar. Donde dice ericheredia, cada uno pone su propio usuario.
-
-### Paso 2.1 – Clonar el repo
-
-Con la palabra develop después de -b:
-git clone -b develop [https://github.com/1A-Dev-REGULAR/FlorAppBackEndRegular.git](https://github.com/1A-Dev-REGULAR/FlorAppBackEndRegular.git)
-Resultado esperado: Cloning into 'FlorAppBackEndRegular' y Updating files: 100%.
-
-### Paso 2.2 – Crear el entorno virtual
-
-Sin ruta completa del Python:
-mkvirtualenv --python=python3.11 florapp-venv
-pip --version
-Resultado esperado: El prompt pasa a empezar con (florapp-venv) y pip --version responde pip 24.x (Python 3.11) sin errores.
-En otra consola, el entorno se activa con:
-workon florapp-venv
-
-### Paso 2.3 – Instalar dependencias
-
-cd ~/FlorAppBackEndRegular/1ADevelopers/backend
-pip install -r requirements.txt
-Resultado esperado: Successfully installed Django-4.2.30 ... djangorestframework_simplejwt-5.5.1 (Python 3.11).
-
-### Paso 2.4 – Elegir la rama a publicar
-
-Mientras el PR de feature/deploy no esté mergeado, el servidor usa esa rama:
-cd ~/FlorAppBackEndRegular
-git fetch origin
-git checkout feature/deploy
-Cuando el PR se mergee, se cambia con git checkout develop.
-
-### Paso 2.5 – Crear el .env del servidor
-
-El bloque genera una SECRET_KEY al azar y la escribe en el archivo sin mostrarla en pantalla. Se pega completo, de cat a EOF:
-cd ~/FlorAppBackEndRegular/1ADevelopers/backend
-cat > .env << EOF
-DB_ENGINE=sqlite
-SECRET_KEY='$(python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())")'
-DEBUG=False
-ALLOWED_HOSTS=[ericheredia.pythonanywhere.com](https://ericheredia.pythonanywhere.com)
-EOF
-chmod 600 .env
-cut -d= -f1 .env
-El cut muestra solo los nombres: DB_ENGINE, SECRET_KEY, DEBUG, ALLOWED_HOSTS. El chmod 600 deja el archivo legible solo para el dueño de la cuenta.
-
-### Paso 2.6 – Crear las tablas
-
-python manage.py migrate
-Resultado esperado: 26 migraciones con ok, incluida usuarios.0003_hashear_contrasenas. Se crea db.sqlite3.
-
-### Paso 2.7 – Cargar los datos iniciales
-
-En este orden, porque las especies dependen de usuarios y categorías:
-python manage.py loaddata usuarios
-python manage.py loaddata categorias
-python manage.py loaddata especies
-Resultado esperado: Cada uno termina con Installed N object(s) from 1 fixture(s). Los avisos models.W042 son advertencias, no errores.
-
-### Paso 2.8 – Crear el administrador de la app
-
-Es una sola línea: pide la contraseña dos veces sin mostrarla y la guarda hasheada. La contraseña se escribe a mano, nunca se pega:
-python manage.py shell -c "from getpass import getpass; from django.contrib.auth.hashers import make_password; from usuarios.models import Usuario, Rol; p=getpass('Contraseña: '); p2=getpass('Repetila: '); assert p==p2, 'NO COINCIDEN'; assert len(p)>=12, 'MUY CORTA'; u=Usuario.objects.create(nombre='Nombre', apellido='Apellido', email='admin@florapp.com', contrasena=make_password(p), rol=Rol.objects.get(pk=1)); print('Creado:', u.id, u.email, u.rol.nombre_rol)"
-Resultado esperado: Creado: N admin@florapp.com Administrador.
-Si el usuario ya existe, se usa el comando de cambio de contraseña de la sección Seguridad y mantenimiento.
-
-### Paso 2.9 – Superusuario del panel /admin/
-
-Es otra tabla, distinta de los usuarios de la app:
-python manage.py createsuperuser
-
-### Paso 2.10 – Juntar los archivos estáticos
-
-python manage.py collectstatic --noinput
-Resultado esperado: 152 static files copied to '/home/ericheredia/FlorAppBackEndRegular/1ADevelopers/backend/staticfiles'.
-
-## Parte 3: Configurar la Web app
-
-Se hace en la pestaña Web de PythonAnywhere. Cada campo se confirma con el ✓.
-
-### Paso 3.1 – Crear la Web app
-
-Add a new web app → Next → Manual configuration (including virtualenvs) → Python 3.11 → Next. No elegir la opción "Django".
-
-### Paso 3.2 – Completar la configuración
-
-Code - Source code: /home/ericheredia/FlorAppBackEndRegular/1ADevelopers/backend
-Code - Working directory: /home/ericheredia/FlorAppBackEndRegular/1ADevelopers/backend
-Virtualenv - Path: /home/ericheredia/.virtualenvs/florapp-venv
-Static files - URL: /static/
-Static files - Directory: /home/ericheredia/FlorAppBackEndRegular/1ADevelopers/backend/staticfiles
-Security - Force HTTPS: Enabled
-Security - Password protection: Disabled (si se activa, la app no puede usar la API)
-
-### Paso 3.3 – Archivo WSGI
-
-En Code, abrir el link WSGI configuration file (/var/www/ericheredia_pythonanywhere_com_wsgi.py), borrar todo su contenido, pegar esto y tocar Save:
-import os
-import sys
-
-# Carpeta donde está manage.py
-
-path = '/home/ericheredia/FlorAppBackEndRegular/1ADevelopers/backend'
-if path not in sys.path:
-sys.path.insert(0, path)
-
-# Configuración de Django del proyecto
-
-os.environ['DJANGO_SETTINGS_MODULE'] = 'floraCbapp.settings'
-from django.core.wsgi import get_wsgi_application
-application = get_wsgi_application()
-El .env no se carga acá: settings.py ya lo lee con load_dotenv(os.path.join(BASE_DIR, '.env')).
-
-### Paso 3.4 – Recargar
-
-Botón verde Reload [ericheredia.pythonanywhere.com](https://ericheredia.pythonanywhere.com), arriba de la pestaña Web. Cualquier cambio de configuración o de código se aplica recién después de recargar.
-
-### Paso 3.5 – Probar
-
-Navegador: [https://ericheredia.pythonanywhere.com/api/flora/categorias/](https://ericheredia.pythonanywhere.com/api/flora/categorias/) → 200 OK con las 5 categorías y candado de HTTPS
-Postman: POST /api/token/ con email y password del admin → 200 OK con access, refresh y "rol": 1
-Navegador: [https://ericheredia.pythonanywhere.com/admin/](https://ericheredia.pythonanywhere.com/admin/) → Pantalla de login del admin con estilos (Pendiente)
-El login de la API exige el campo password en el JSON; con solo contrasena responde 400.
-
-## Parte 4: Conectar la app Android
-
-Los cambios están en la rama feature/deploy del repo de la app (PR a develop). Toda la app usa una sola dirección, BuildConfig.BASE_URL, que se arma en app/build.gradle.
-
-### Paso 4.1 – URL configurable
-
-En app/build.gradle, debajo de la línea de florappIp:
-// URL completa del servidor (por ejemplo [https://ericheredia.pythonanywhere.com/](https://ericheredia.pythonanywhere.com/)).
-// Si está en local.properties (florapp.baseUrl=...), tiene prioridad sobre florapp.ip.
-def florappBaseUrl = localProps.getProperty('florapp.baseUrl', "http://\({florappIp}:8000/").trim()
-Y en defaultConfig, la línea de BASE_URL queda así, sin http:// adelante:
-buildConfigField "String", "BASE_URL", "\"\){florappBaseUrl}""
-
-### Paso 4.2 – El APK de release siempre apunta al servidor
-
-Dentro de buildTypes { release { } }:
-// El APK de release siempre usa el servidor publicado (HTTPS)
-buildConfigField "String", "BASE_URL", ""[https://ericheredia.pythonanywhere.com/](https://ericheredia.pythonanywhere.com/)""
-La barra final / es obligatoria: Retrofit da error si la baseUrl no termina en /.
-
-### Paso 4.3 – Elegir el servidor en cada PC
-
-Con local.properties, en la raíz del proyecto (no se sube a GitHub):
-florapp.ip=192.168.0.74
-florapp.baseUrl=[https://ericheredia.pythonanywhere.com/](https://ericheredia.pythonanywhere.com/)
-Con florapp.baseUrl, la app de debug usa el servidor publicado. Para volver a la PC local, se comenta esa línea con #. Después de cambiarla: Sync Now y Run.
-
-### Paso 4.4 – Log de red sin datos sensibles
-
-En api/RetrofitClient.java:
-logging.setLevel(HttpLoggingInterceptor.Level.HEADERS);
-Con BODY, el Logcat mostraba en texto las contraseñas del login y del registro. Con HEADERS se ven método, URL, código de respuesta y encabezados; el token sigue oculto por redactHeader("Authorization").
-
-### Paso 4.5 – Probar con Django local apagado
-
-Mejor con datos móviles en el celular:
-Login → Entra; en el Logcat <-- 200 OK [https://ericheredia.pythonanywhere.com/api/token/](https://ericheredia.pythonanywhere.com/api/token/)
-Registro de un usuario nuevo → <-- 201 Created .../api/usuarios/
-Actualizar datos de un usuario → Se guarda correctamente
-
+| "No se pudo conectar con el servidor" | Con el backend local: el servidor no se inició con `0.0.0.0:8000`, la IP es incorrecta o el celular está en otra red Wi-Fi. |
+| Desde el celular no carga `http://TU_IP:8000/api/flora/categorias/` | El firewall de Windows o el antivirus bloquea el puerto 8000. Permitir el puerto o marcar la red como privada. |
+| Funcionaba y dejó de funcionar (backend local) | El router cambió la IP de la PC. Revisar `ipconfig` y actualizar `local.properties` y el `ALLOWED_HOSTS` del `.env`. |
+| "Tu sesión venció, volvé a iniciar sesión" | El token expiró o el servidor cambió su clave de firma. Volver a iniciar sesión. |
+| Aviso de demasiados intentos al iniciar sesión | Se superaron los 5 intentos por minuto. Esperar un minuto y volver a intentar. |
+| Quedan dos íconos de FlorApp en el celular | Una versión anterior usaba otro identificador. Desinstalar la versión vieja. |
+
+---
+
+> Proyecto académico — Instituto Superior Politécnico Córdoba (ISPC) — Cohorte 2026
