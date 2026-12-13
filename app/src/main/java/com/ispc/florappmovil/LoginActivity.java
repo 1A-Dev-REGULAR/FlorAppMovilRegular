@@ -17,6 +17,7 @@ import com.ispc.florappmovil.api.FlorAppApi;
 import com.ispc.florappmovil.api.RetrofitClient;
 import com.ispc.florappmovil.models.LoginRequest;
 import com.ispc.florappmovil.models.TokenResponse;
+import com.ispc.florappmovil.util.BotonCarga;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -118,7 +119,8 @@ public class LoginActivity extends AppCompatActivity {
 
     // Método para enviar los datos a Django usando Retrofit
     private void realizarLogin(String email, String pass) {
-        btnLogin.setEnabled(false);
+        // Deshabilita el botón y muestra el barrido mientras se espera al servidor
+        BotonCarga.iniciar(btnLogin, "Ingresando…");
 
         FlorAppApi api = RetrofitClient.getClient().create(FlorAppApi.class);
         LoginRequest request = new LoginRequest(email, pass);
@@ -126,10 +128,12 @@ public class LoginActivity extends AppCompatActivity {
         api.loginUsuario(request).enqueue(new Callback<TokenResponse>() {
             @Override
             public void onResponse(Call<TokenResponse> call, Response<TokenResponse> response) {
+                // Llegó la respuesta: el botón vuelve a la normalidad en todos los casos
+                BotonCarga.detener(btnLogin);
+
                 if (response.isSuccessful() && response.body() != null) {
                     TokenResponse datos = response.body();
                     if (datos.getUser() == null || datos.getUser().getId() == null) {
-                        btnLogin.setEnabled(true);
                         Toast.makeText(LoginActivity.this, "Respuesta inesperada del servidor", Toast.LENGTH_SHORT).show();
                         return;
                     }
@@ -144,7 +148,6 @@ public class LoginActivity extends AppCompatActivity {
                     startActivity(intent);
                     finish();
                 } else {
-                    btnLogin.setEnabled(true);
                     if (response.code() == 429) {
                         Toast.makeText(LoginActivity.this, "Demasiados intentos. Intentá de nuevo en un minuto.", Toast.LENGTH_LONG).show();
                     } else {
@@ -155,7 +158,7 @@ public class LoginActivity extends AppCompatActivity {
 
             @Override
             public void onFailure(Call<TokenResponse> call, Throwable t) {
-                btnLogin.setEnabled(true);
+                BotonCarga.detener(btnLogin);
                 Toast.makeText(LoginActivity.this, "Error de red: Comprueba tu conexión", Toast.LENGTH_LONG).show();
             }
         });
